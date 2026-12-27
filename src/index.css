@@ -1,0 +1,259 @@
+@import "tailwindcss";
+
+@theme {
+  --font-display: "Cinzel Decorative", Georgia, serif;
+  --font-heading: "Cinzel", Georgia, serif;
+  --font-body: "EB Garamond", Georgia, "Times New Roman", serif;
+  --font-mono: "JetBrains Mono", ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+
+  --color-obsidian: #0B0C0E;
+  --color-surface: #121418;
+  --color-surface-elevated: #16191F;
+  --color-hairline: #242830;
+  --color-gold: #D4AF37;
+  --color-ember: #C44536;
+  --color-parchment: #EAE6DC;
+  --color-muted: #85837B;
+}
+
+:root {
+  color-scheme: dark;
+  --ease-out: cubic-bezier(0.23, 1, 0.32, 1);
+  --ease-in-out: cubic-bezier(0.77, 0, 0.175, 1);
+  --border-gold-glow: rgba(212, 175, 55, 0.35);
+  --border-ember-glow: rgba(196, 69, 54, 0.42);
+}
+
+html,
+body {
+  background-color: #0B0C0E;
+  color: #EAE6DC;
+  font-family: var(--font-body);
+  font-size: 17px;
+  line-height: 1.55;
+  min-height: 100%;
+  overflow-x: clip;
+  -webkit-tap-highlight-color: transparent;
+}
+
+/* Subtle obsidian radial vignette */
+.obsidian-vignette {
+  background:
+    radial-gradient(ellipse 80% 55% at 50% 0%, rgba(212, 175, 55, 0.045) 0%, transparent 62%),
+    radial-gradient(circle at 50% 50%, transparent 48%, rgba(4, 5, 7, 0.72) 100%);
+}
+
+/* Faint film-grain texture overlay */
+.film-grain {
+  background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 200 200' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.85' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)' opacity='1'/%3E%3C/svg%3E");
+  opacity: 0.032;
+}
+
+/* Tabular numbers for scores, timers, counts */
+.tabular-nums {
+  font-variant-numeric: tabular-nums;
+}
+
+/* Card hover elevation & border glow gated to fine hover pointers */
+.mellon-card {
+  border: 1px solid #242830;
+  background-color: #121418;
+  transition:
+    border-color 150ms ease,
+    box-shadow 150ms ease,
+    background-color 150ms ease,
+    transform 160ms var(--ease-out);
+}
+
+@media (hover: hover) and (pointer: fine) {
+  .mellon-card:not([data-locked="true"]):hover {
+    border-color: var(--border-gold-glow);
+    background-color: #14171D;
+    box-shadow:
+      0 8px 28px -12px rgba(0, 0, 0, 0.75),
+      0 0 0 1px rgba(212, 175, 55, 0.14);
+    transform: translateY(-1px);
+  }
+}
+
+.mellon-card:focus-visible {
+  outline: 2px solid #D4AF37;
+  outline-offset: 2px;
+}
+
+/* Mordor corrupted hover flicker (Easter Egg #3) */
+@keyframes mordor-ember-flicker {
+  0% {
+    border-color: rgba(196, 69, 54, 0.45);
+    box-shadow:
+      0 8px 28px -10px rgba(196, 69, 54, 0.24),
+      0 0 0 1px rgba(196, 69, 54, 0.22);
+    transform: translateY(-1px) translateX(0);
+  }
+  24% {
+    border-color: rgba(196, 69, 54, 0.72);
+    transform: translateY(-1px) translateX(-0.6px);
+  }
+  26% {
+    border-color: rgba(196, 69, 54, 0.32);
+    transform: translateY(-1px) translateX(0.6px);
+  }
+  29% {
+    border-color: rgba(196, 69, 54, 0.55);
+    transform: translateY(-1px) translateX(0);
+  }
+  70% {
+    border-color: rgba(196, 69, 54, 0.38);
+    box-shadow:
+      0 8px 28px -12px rgba(196, 69, 54, 0.14),
+      0 0 0 1px rgba(196, 69, 54, 0.14);
+  }
+  100% {
+    border-color: rgba(196, 69, 54, 0.48);
+    box-shadow:
+      0 8px 28px -10px rgba(196, 69, 54, 0.24),
+      0 0 0 1px rgba(196, 69, 54, 0.22);
+    transform: translateY(-1px) translateX(0);
+  }
+}
+
+@media (hover: hover) and (pointer: fine) {
+  .mellon-card-mordor:not([data-locked="true"]):hover {
+    border-color: var(--border-ember-glow);
+    animation: mordor-ember-flicker 2.8s steps(1, end) infinite;
+  }
+}
+
+/* Modal enter */
+@keyframes modal-backdrop-in {
+  from {
+    opacity: 0;
+  }
+  to {
+    opacity: 1;
+  }
+}
+
+@keyframes modal-panel-in {
+  from {
+    opacity: 0;
+    transform: translateY(8px) scale(0.975);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0) scale(1);
+  }
+}
+
+.modal-backdrop {
+  animation: modal-backdrop-in 180ms var(--ease-out) both;
+}
+
+.modal-panel {
+  animation: modal-panel-in 220ms var(--ease-out) both;
+  overscroll-behavior: contain;
+}
+
+/* Wrong flag shake */
+@keyframes seal-shake {
+  0%,
+  100% {
+    transform: translateX(0);
+  }
+  20% {
+    transform: translateX(-5px);
+  }
+  40% {
+    transform: translateX(5px);
+  }
+  60% {
+    transform: translateX(-3px);
+  }
+  80% {
+    transform: translateX(3px);
+  }
+}
+
+.animate-seal-shake {
+  animation: seal-shake 260ms var(--ease-out);
+}
+
+/* Gold flare when flag is captured */
+@keyframes gold-flare {
+  0% {
+    box-shadow:
+      0 0 0 0 rgba(212, 175, 55, 0.55),
+      inset 0 0 24px rgba(212, 175, 55, 0.22);
+    border-color: rgba(212, 175, 55, 0.85);
+  }
+  100% {
+    box-shadow:
+      0 0 0 14px rgba(212, 175, 55, 0),
+      inset 0 0 0 rgba(212, 175, 55, 0);
+    border-color: rgba(212, 175, 55, 0.38);
+  }
+}
+
+.animate-gold-flare {
+  animation: gold-flare 550ms var(--ease-out);
+}
+
+/* Delicate pulsing beacon dot (single ambient motion, pauses on hover) */
+@keyframes beacon-pulse {
+  0%,
+  100% {
+    opacity: 1;
+    transform: scale(1);
+  }
+  50% {
+    opacity: 0.45;
+    transform: scale(0.88);
+  }
+}
+
+.beacon-dot {
+  animation: beacon-pulse 2.6s ease-in-out infinite;
+}
+
+.beacon-dot:hover {
+  animation-play-state: paused;
+}
+
+/* Subtle custom scrollbars */
+::-webkit-scrollbar {
+  width: 8px;
+  height: 8px;
+}
+::-webkit-scrollbar-track {
+  background: #0B0C0E;
+}
+::-webkit-scrollbar-thumb {
+  background: #242830;
+  border-radius: 4px;
+}
+::-webkit-scrollbar-thumb:hover {
+  background: #353B47;
+}
+
+/* Reduced motion support (MO10 / emil-design-eng) */
+@media (prefers-reduced-motion: reduce) {
+  .beacon-dot,
+  .animate-seal-shake,
+  .animate-gold-flare,
+  .mellon-card-mordor:hover {
+    animation: none !important;
+  }
+
+  .modal-panel {
+    animation-name: modal-backdrop-in;
+    animation-duration: 140ms;
+  }
+
+  .mellon-card {
+    transition: border-color 120ms ease, background-color 120ms ease;
+  }
+
+  .mellon-card:hover {
+    transform: none !important;
+  }
+}
