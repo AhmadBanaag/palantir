@@ -1,0 +1,52 @@
+<svg viewBox="0 0 640 275" width="640" height="275" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Mellon — Third Age Signal Intercept">
+  <defs>
+    <radialGradient id="bgGlow" cx="50%" cy="38%" r="70%">
+      <stop offset="0%" stop-color="#1a1c20" />
+      <stop offset="60%" stop-color="#0f1013" />
+      <stop offset="100%" stop-color="#08090b" />
+    </radialGradient>
+    <linearGradient id="gold" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#F1D77A" />
+      <stop offset="50%" stop-color="#D4AF37" />
+      <stop offset="100%" stop-color="#9C7A1E" />
+    </linearGradient>
+    <radialGradient id="stoneGlow" cx="50%" cy="50%" r="50%">
+      <stop offset="0%" stop-color="#C44536" stop-opacity="0.55" />
+      <stop offset="55%" stop-color="#C44536" stop-opacity="0.12" />
+      <stop offset="100%" stop-color="#C44536" stop-opacity="0" />
+    </radialGradient>
+  </defs>
+
+  <!-- Obsidian plate -->
+  <rect x="8" y="8" width="624" height="259" rx="14" fill="url(#bgGlow)" stroke="#242830" stroke-width="2" />
+  <rect x="20" y="20" width="600" height="235" rx="8" fill="none" stroke="#D4AF37" stroke-opacity="0.35" stroke-width="1" />
+
+  <!-- Corner flourishes -->
+  <g stroke="url(#gold)" stroke-width="1.6" fill="none" stroke-linecap="round">
+    <path d="M32 52 L32 32 L52 32" />
+    <path d="M588 32 L608 32 L608 52" />
+    <path d="M32 223 L32 243 L52 243" />
+    <path d="M588 243 L608 243 L608 223" />
+  </g>
+
+  <!-- Palantir / ring sigil -->
+  <circle cx="320" cy="78" r="36" fill="url(#stoneGlow)" />
+  <circle cx="320" cy="78" r="24" fill="#0B0C0E" stroke="url(#gold)" stroke-width="2.5" />
+  <circle cx="320" cy="78" r="17" fill="none" stroke="#D4AF37" stroke-opacity="0.45" stroke-width="1" stroke-dasharray="2 4" />
+  <ellipse cx="320" cy="78" rx="4" ry="11" fill="#C44536" opacity="0.9" />
+
+  <!-- Rule lines -->
+  <line x1="120" y1="78" x2="282" y2="78" stroke="#D4AF37" stroke-opacity="0.4" stroke-width="1" />
+  <line x1="358" y1="78" x2="520" y2="78" stroke="#D4AF37" stroke-opacity="0.4" stroke-width="1" />
+  <circle cx="116" cy="78" r="2.5" fill="#D4AF37" />
+  <circle cx="524" cy="78" r="2.5" fill="#D4AF37" />
+
+  <!-- Title -->
+  <text x="320" y="164" text-anchor="middle" font-family="Cinzel Decorative, Cinzel, Trajan Pro, Georgia, 'Times New Roman', serif" font-size="58" font-weight="700" letter-spacing="14" fill="url(#gold)">MELLON</text>
+
+  <!-- Subtitle -->
+  <text x="320" y="198" text-anchor="middle" font-family="Cinzel, Georgia, 'Times New Roman', serif" font-size="15" letter-spacing="6" fill="#EAE6DC" fill-opacity="0.85">THIRD AGE SIGNAL INTERCEPT</text>
+
+  <!-- Footer mono line -->
+  <text x="320" y="232" text-anchor="middle" font-family="'JetBrains Mono', Consolas, Menlo, monospace" font-size="10.5" letter-spacing="2.5" fill="#85837B">CTF · ARG · PALANTÍR-07 · WATCHING THE WEST</text>
+</svg>
