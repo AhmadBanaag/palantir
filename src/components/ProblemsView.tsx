@@ -1,9 +1,9 @@
 import { useMemo, useState } from 'react';
 import { Lock, ShieldAlert, Sparkles } from 'lucide-react';
-import { REGIONS } from '../data/challenges';
+import { REGIONS } from '../data/problems';
 import type { Challenge, Difficulty, Region } from '../types/ctf';
 
-interface RealmsViewProps {
+interface ProblemsViewProps {
   challenges: Challenge[];
   solvedIds: string[];
   totalScore: number;
@@ -19,14 +19,14 @@ const DIFFICULTY_STYLES: Record<Difficulty, string> = {
   Maia: 'border-[#C44536]/40 text-[#E07A6D] bg-[#C44536]/[0.08]',
 };
 
-export function RealmsView({
+export function ProblemsView({
   challenges,
   solvedIds,
   totalScore,
   isChallengeLocked,
   getPrerequisiteTitle,
   onSelectChallenge,
-}: RealmsViewProps) {
+}: ProblemsViewProps) {
   const [selectedRegion, setSelectedRegion] = useState<'All' | Region>('All');
 
   const filtered = useMemo(() => {

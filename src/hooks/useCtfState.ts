@@ -1,9 +1,9 @@
 import { useCallback, useEffect, useMemo, useState } from 'react';
-import { CHALLENGES } from '../data/challenges';
-import { SEEDED_BEACONS } from '../data/beacons';
-import { SEEDED_FELLOWSHIPS } from '../data/scoreboard';
+import { CHALLENGES } from '../data/problems';
+import { SEEDED_BEACONS } from '../data/announcements';
+import { SEEDED_FELLOWSHIPS } from '../data/leaderboards';
 import type { BeaconEvent, Challenge, Fellowship, PersistedState } from '../types/ctf';
-import { formatClockNow, isSecretFriendCommand } from '../utils/arg';
+import { formatClockNow, isSecretFriendCommand } from '../utils/ctfUtils';
 
 const STORAGE_KEY = 'mellon_ctf_state_v1';
 

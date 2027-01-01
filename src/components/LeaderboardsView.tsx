@@ -1,9 +1,9 @@
 import { useState } from 'react';
 import { Flame } from 'lucide-react';
-import { CHART_TIME_LABELS } from '../data/scoreboard';
+import { CHART_TIME_LABELS } from '../data/leaderboards';
 import type { Fellowship } from '../types/ctf';
 
-interface FellowshipsViewProps {
+interface LeaderboardsViewProps {
   fellowships: Fellowship[];
 }
 
@@ -14,7 +14,7 @@ const SERIES_COLORS = [
   '#C44536', // Ember
 ];
 
-export function FellowshipsView({ fellowships }: FellowshipsViewProps) {
+export function LeaderboardsView({ fellowships }: LeaderboardsViewProps) {
   const [hoverIdx, setHoverIdx] = useState<number | null>(null);
 
   // Top 3 + Your Fellowship (deduped, up to 4 series for clean chart readability)

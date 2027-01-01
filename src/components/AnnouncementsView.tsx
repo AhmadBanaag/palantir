@@ -2,13 +2,13 @@ import { useMemo, useState } from 'react';
 import { Flame, Radio } from 'lucide-react';
 import type { BeaconEvent } from '../types/ctf';
 
-interface BeaconsViewProps {
+interface AnnouncementsViewProps {
   beacons: BeaconEvent[];
 }
 
 type FeedFilter = 'all' | 'first_light' | 'player';
 
-export function BeaconsView({ beacons }: BeaconsViewProps) {
+export function AnnouncementsView({ beacons }: AnnouncementsViewProps) {
   const [filter, setFilter] = useState<FeedFilter>('all');
 
   const filtered = useMemo(() => {

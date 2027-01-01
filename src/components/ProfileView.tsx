@@ -1,12 +1,12 @@
 import { useState } from 'react';
 import { AlertTriangle, RotateCcw } from 'lucide-react';
 
-interface ChronicleViewProps {
+interface ProfileViewProps {
   onResetProgress: () => void;
   onWanderToLost: () => void;
 }
 
-export function ChronicleView({ onResetProgress, onWanderToLost }: ChronicleViewProps) {
+export function ProfileView({ onResetProgress, onWanderToLost }: ProfileViewProps) {
   const [confirmingReset, setConfirmingReset] = useState(false);
 
   return (

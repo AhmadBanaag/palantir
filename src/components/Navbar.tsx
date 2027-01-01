@@ -5,11 +5,11 @@ interface NavbarProps {
   onSelectTab: (tab: ViewTab) => void;
 }
 
-const NAV_TABS: { id: Exclude<ViewTab, 'lost'>; label: string }[] = [
-  { id: 'realms', label: 'Problems' },
-  { id: 'fellowships', label: 'Leaderboards' },
-  { id: 'beacons', label: 'Announcements' },
-  { id: 'chronicle', label: 'Profile' },
+const NAV_TABS: { id: Exclude<ViewTab, 'not-found'>; label: string }[] = [
+  { id: 'problems', label: 'Problems' },
+  { id: 'leaderboards', label: 'Leaderboards' },
+  { id: 'announcements', label: 'Announcements' },
+  { id: 'profile', label: 'Profile' },
 ];
 
 export function Navbar({ activeTab, onSelectTab }: NavbarProps) {
@@ -20,7 +20,7 @@ export function Navbar({ activeTab, onSelectTab }: NavbarProps) {
         {/* Brand */}
         <button
           type="button"
-          onClick={() => onSelectTab('realms')}
+          onClick={() => onSelectTab('problems')}
           className="group flex cursor-pointer items-center gap-3 rounded-md py-1 text-left focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#D4AF37]"
           aria-label="Rivendell — return to Problems"
         >

@@ -8,7 +8,7 @@ export type Region =
 
 export type Difficulty = 'Hobbit' | 'Ranger' | 'Wizard' | 'Maia';
 
-export type ViewTab = 'realms' | 'fellowships' | 'beacons' | 'chronicle' | 'lost';
+export type ViewTab = 'problems' | 'leaderboards' | 'announcements' | 'profile' | 'not-found';
 
 export interface ChallengeHint {
   id: string;

@@ -12,7 +12,7 @@ import {
 import type { Challenge } from '../types/ctf';
 import type { SubmitSealResult } from '../hooks/useCtfState';
 
-interface InterceptModalProps {
+interface ChallengeModalProps {
   challenge: Challenge;
   isSolved: boolean;
   unlockedHintIds: string[];
@@ -22,7 +22,7 @@ interface InterceptModalProps {
   onNotify: (title: string, detail?: string, tone?: 'gold' | 'ember' | 'neutral') => void;
 }
 
-export function InterceptModal({
+export function ChallengeModal({
   challenge,
   isSolved,
   unlockedHintIds,
@@ -30,7 +30,7 @@ export function InterceptModal({
   onSubmitSeal,
   onClose,
   onNotify,
-}: InterceptModalProps) {
+}: ChallengeModalProps) {
   const [flagInput, setFlagInput] = useState('');
   const [copied, setCopied] = useState(false);
   const [hintsOpen, setHintsOpen] = useState(false);

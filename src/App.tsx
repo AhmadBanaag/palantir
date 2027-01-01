@@ -1,31 +1,31 @@
 import { useCallback, useEffect, useState } from 'react';
 import { Navbar } from './components/Navbar';
-import { RealmsView } from './components/RealmsView';
-import { FellowshipsView } from './components/FellowshipsView';
-import { BeaconsView } from './components/BeaconsView';
-import { ChronicleView } from './components/ChronicleView';
-import { LostView } from './components/LostView';
-import { InterceptModal } from './components/InterceptModal';
-import { ToastStack } from './components/Toast';
+import { ProblemsView } from './components/ProblemsView';
+import { LeaderboardsView } from './components/LeaderboardsView';
+import { AnnouncementsView } from './components/AnnouncementsView';
+import { ProfileView } from './components/ProfileView';
+import { NotFoundView } from './components/NotFoundView';
+import { ChallengeModal } from './components/ChallengeModal';
+import { ToastStack } from './components/ToastStack';
 import { useCtfState } from './hooks/useCtfState';
 import type { Challenge, ToastMessage, ViewTab } from './types/ctf';
-import { printConsoleArgClue } from './utils/arg';
+import { printConsoleArgClue } from './utils/ctfUtils';
 
 function parseHashToTab(hash: string): ViewTab {
   const cleaned = hash.replace(/^#\/?/, '').trim().toLowerCase();
-  if (!cleaned || cleaned === 'problems' || cleaned === 'realms') return 'realms';
-  if (cleaned === 'leaderboards' || cleaned === 'fellowships') return 'fellowships';
-  if (cleaned === 'announcements' || cleaned === 'beacons') return 'beacons';
-  if (cleaned === 'profile' || cleaned === 'chronicle') return 'chronicle';
-  return 'lost';
+  if (!cleaned || cleaned === 'problems') return 'problems';
+  if (cleaned === 'leaderboards') return 'leaderboards';
+  if (cleaned === 'announcements') return 'announcements';
+  if (cleaned === 'profile') return 'profile';
+  return 'not-found';
 }
 
 const TAB_TO_HASH: Record<ViewTab, string> = {
-  realms: '#/problems',
-  fellowships: '#/leaderboards',
-  beacons: '#/announcements',
-  chronicle: '#/profile',
-  lost: '#/null-stone',
+  problems: '#/problems',
+  leaderboards: '#/leaderboards',
+  announcements: '#/announcements',
+  profile: '#/profile',
+  'not-found': '#/null-stone',
 };
 
 export function App() {
@@ -123,8 +123,8 @@ export function App() {
         />
 
         <main className="flex-1">
-          {activeTab === 'realms' && (
-            <RealmsView
+          {activeTab === 'problems' && (
+            <ProblemsView
               challenges={visibleChallenges}
               solvedIds={state.solvedIds}
               totalScore={totalScore}
@@ -134,22 +134,22 @@ export function App() {
             />
           )}
 
-          {activeTab === 'fellowships' && (
-            <FellowshipsView fellowships={fellowships} />
+          {activeTab === 'leaderboards' && (
+            <LeaderboardsView fellowships={fellowships} />
           )}
 
-          {activeTab === 'beacons' && <BeaconsView beacons={beacons} />}
+          {activeTab === 'announcements' && <AnnouncementsView beacons={beacons} />}
 
-          {activeTab === 'chronicle' && (
-            <ChronicleView
+          {activeTab === 'profile' && (
+            <ProfileView
               onResetProgress={handleReset}
-              onWanderToLost={() => navigateTo('lost')}
+              onWanderToLost={() => navigateTo('not-found')}
             />
           )}
 
-          {activeTab === 'lost' && (
-            <LostView
-              onReturnRealms={() => navigateTo('realms')}
+          {activeTab === 'not-found' && (
+            <NotFoundView
+              onReturnProblems={() => navigateTo('problems')}
               onUnlockSecret={handleWanderSecret}
               secretUnlocked={state.secretWestGateUnlocked}
             />
@@ -167,7 +167,7 @@ export function App() {
       </div>
 
       {activeChallenge && (
-        <InterceptModal
+        <ChallengeModal
           challenge={activeChallenge}
           isSolved={state.solvedIds.includes(activeChallenge.id)}
           unlockedHintIds={state.unlockedHintIds}
