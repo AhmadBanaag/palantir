@@ -20,36 +20,10 @@ export function Navbar({ activeTab, onSelectTab }: NavbarProps) {
         {/* Brand */}
         <button
           type="button"
-          className="group flex cursor-pointer items-center gap-3 rounded-md py-1 text-left focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#D4AF37]"
+          onClick={() => onSelectTab('problems')}
+          className="group flex cursor-pointer items-center rounded-md py-1 text-left focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#D4AF37]"
           aria-label="Rivendell — return to Problems"
         >
-          <svg
-            width="28"
-            height="28"
-            viewBox="0 0 32 32"
-            fill="none"
-            aria-hidden="true"
-            className="shrink-0 text-[#D4AF37] transition-opacity duration-150 group-hover:opacity-90"
-          >
-            {/* Outer geometric ring */}
-            <circle cx="16" cy="16" r="13" stroke="currentColor" strokeWidth="1.5" />
-            {/* Inner subtle ring */}
-            <circle
-              cx="16"
-              cy="16"
-              r="9.5"
-              stroke="currentColor"
-              strokeWidth="0.85"
-              strokeOpacity="0.45"
-            />
-            {/* Minimalist almond / palantir eye slit */}
-            <path
-              d="M7.5 16C10.2 12.2 13 11 16 11C19 11 21.8 12.2 24.5 16C21.8 19.8 19 21 16 21C13 21 10.2 19.8 7.5 16Z"
-              stroke="currentColor"
-              strokeWidth="1.2"
-            />
-            <circle cx="16" cy="16" r="2.2" fill="currentColor" />
-          </svg>
           <span className="font-[family-name:var(--font-display)] text-xl tracking-[0.14em] text-[#EAE6DC] sm:text-[22px]">
             Rivendell
           </span>
