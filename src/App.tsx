@@ -158,9 +158,9 @@ export function App() {
 
         <footer className="border-t border-[#242830]/70 bg-[#0B0C0E]/90">
           <div className="mx-auto flex max-w-6xl flex-wrap items-center justify-between gap-3 px-4 py-4 font-[family-name:var(--font-mono)] text-[11px] text-[#85837B] sm:px-6">
-            <span>RIVENDELL // THIRD AGE INTERCEPT PORTAL</span>
+            <span>RIVENDELL</span>
             <span data-sigil="TUVMTE9Oe2ZyaWVuZH0=">
-              PALANTÍR-07 · WATCHING THE WEST
+              @ 2026 Baden - Powell Society
             </span>
           </div>
         </footer>
