@@ -7,9 +7,14 @@ import { ProfileView } from './components/ProfileView';
 import { NotFoundView } from './components/NotFoundView';
 import { ChallengeModal } from './components/ChallengeModal';
 import { ToastStack } from './components/ToastStack';
+import { UnavailableView } from './components/UnavailableView';
 import { useCtfState } from './hooks/useCtfState';
 import type { Challenge, ToastMessage, ViewTab } from './types/ctf';
 import { printConsoleArgClue } from './utils/ctfUtils';
+
+// Set to true to show the custom "Website Unavailable" page (or set VITE_SITE_UNAVAILABLE=true in Vercel)
+const FORCE_UNAVAILABLE = true;
+const isSiteUnavailable = FORCE_UNAVAILABLE || import.meta.env.VITE_SITE_UNAVAILABLE === 'true';
 
 function parseHashToTab(hash: string): ViewTab {
   const cleaned = hash.replace(/^#\/?/, '').trim().toLowerCase();
@@ -103,6 +108,10 @@ export function App() {
       notify('Bonus Challenge Unlocked', 'A hidden challenge is now available in Problems.', 'gold');
     }
   }, [notify, unlockSecretWestGate]);
+
+  if (isSiteUnavailable) {
+    return <UnavailableView />;
+  }
 
   return (
     <div className="relative flex min-h-screen flex-col bg-[#0B0C0E] text-[#EAE6DC]">
