@@ -39,7 +39,6 @@ export function App() {
     state,
     visibleChallenges,
     totalScore,
-    playerRank,
     fellowships,
     beacons,
     isChallengeLocked,
@@ -121,8 +120,6 @@ export function App() {
         <Navbar
           activeTab={activeTab}
           onSelectTab={navigateTo}
-          totalScore={totalScore}
-          playerRank={playerRank}
         />
 
         <main className="flex-1">

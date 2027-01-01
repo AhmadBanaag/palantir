@@ -1,11 +1,8 @@
-import { useEffect, useState } from 'react';
 import type { ViewTab } from '../types/ctf';
 
 interface NavbarProps {
   activeTab: ViewTab;
   onSelectTab: (tab: ViewTab) => void;
-  totalScore: number;
-  playerRank: number;
 }
 
 const NAV_TABS: { id: Exclude<ViewTab, 'lost'>; label: string }[] = [
@@ -15,17 +12,7 @@ const NAV_TABS: { id: Exclude<ViewTab, 'lost'>; label: string }[] = [
   { id: 'chronicle', label: 'Profile' },
 ];
 
-export function Navbar({ activeTab, onSelectTab, totalScore, playerRank }: NavbarProps) {
-  const [tick, setTick] = useState(0);
-
-  useEffect(() => {
-    const id = window.setInterval(() => {
-      setTick((t) => (t + 1) % 60);
-    }, 1000);
-    return () => window.clearInterval(id);
-  }, []);
-
-  const reckoningSec = String(tick).padStart(2, '0');
+export function Navbar({ activeTab, onSelectTab }: NavbarProps) {
 
   return (
     <header className="sticky top-0 z-40 border-b border-[#242830] bg-[#0B0C0E]">
@@ -69,7 +56,7 @@ export function Navbar({ activeTab, onSelectTab, totalScore, playerRank }: Navba
           </span>
         </button>
 
-        {/* Center Tabs — Desktop */}
+        {/* Navigation Tabs — Desktop */}
         <nav aria-label="Primary navigation" className="hidden items-center gap-1 md:flex">
           {NAV_TABS.map((tab) => {
             const isActive = activeTab === tab.id;
@@ -96,38 +83,6 @@ export function Navbar({ activeTab, onSelectTab, totalScore, playerRank }: Navba
             );
           })}
         </nav>
-
-        {/* Right Score Badge & Reckoning Status */}
-        <div className="flex items-center gap-3">
-          <div
-            className="hidden items-center gap-2 rounded-md border border-[#242830] bg-[#121418] px-2.5 py-1 font-[family-name:var(--font-mono)] text-[11px] tracking-wider text-[#85837B] lg:flex"
-            title="Third Age Reckoning — Signal Receiver Active"
-          >
-            <span
-              className="beacon-dot inline-block h-1.5 w-1.5 rounded-full bg-[#D4AF37]"
-              aria-hidden="true"
-            />
-            <span className="tabular-nums text-[#EAE6DC]/85">
-              T.A. 3018 · ACTIVE
-            </span>
-            <span className="tabular-nums text-[#85837B]/75">:{reckoningSec}</span>
-          </div>
-
-          <button
-            type="button"
-            onClick={() => onSelectTab('fellowships')}
-            className="flex cursor-pointer items-center gap-2.5 rounded-md border border-[#242830] bg-[#121418] px-3 py-1.5 transition-colors duration-150 hover:border-[#D4AF37]/40 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#D4AF37]"
-            title="View Leaderboards"
-          >
-            <span className="font-[family-name:var(--font-mono)] text-[11px] tracking-wider text-[#85837B]">
-              #{playerRank}
-            </span>
-            <span className="h-3 w-px bg-[#242830]" aria-hidden="true" />
-            <span className="font-[family-name:var(--font-mono)] text-xs font-medium tabular-nums text-[#D4AF37]">
-              {totalScore} <span className="text-[#85837B]">LORE</span>
-            </span>
-          </button>
-        </div>
       </div>
 
       {/* Mobile Navigation Tabs */}
