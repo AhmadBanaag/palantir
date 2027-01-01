@@ -5,7 +5,7 @@ import { SEEDED_FELLOWSHIPS } from '../data/leaderboards';
 import type { BeaconEvent, Challenge, Fellowship, PersistedState } from '../types/ctf';
 import { formatClockNow, isSecretFriendCommand } from '../utils/ctfUtils';
 
-const STORAGE_KEY = 'mellon_ctf_state_v1';
+const STORAGE_KEY = 'rivendell_ctf_state_v1';
 
 const DEFAULT_STATE: PersistedState = {
   solvedIds: [],
@@ -99,14 +99,14 @@ export function useCtfState() {
       const event: BeaconEvent = {
         id: `secret-${Date.now()}`,
         timestamp: now,
-        fellowship: 'Your Fellowship',
-        challengeTitle: 'The West Gate',
-        region: 'Moria',
+        fellowship: 'Your Team',
+        challengeTitle: 'Bonus Challenge',
+        region: 'Hidden',
         points: 0,
         isFirstLight: true,
         isPlayer: true,
         kind: 'secret',
-        message: 'spoke the Elvish word at the cliffside — "The West Gate" appeared in Moria',
+        message: 'unlocked a hidden bonus challenge',
       };
       return {
         ...prev,
@@ -121,32 +121,31 @@ export function useCtfState() {
     (challenge: Challenge, rawInput: string): SubmitSealResult => {
       const cleaned = rawInput.trim();
 
-      // Easter Egg #2: Secret command "mellon" or "MELLON{friend}"
       if (isSecretFriendCommand(cleaned)) {
         if (state.secretWestGateUnlocked) {
           return {
             status: 'secret_already_unlocked',
-            message: 'The West Gate already stands open in Moria.',
+            message: 'The bonus challenge is already unlocked.',
           };
         }
         unlockSecretWestGate();
         return {
           status: 'secret_unlocked',
-          message: 'Pale ithildin lines awaken. Hidden realm unlocked: "The West Gate" in Moria.',
+          message: 'Hidden bonus challenge unlocked in Problems.',
         };
       }
 
       if (state.solvedIds.includes(challenge.id)) {
         return {
           status: 'already_solved',
-          message: 'This beacon is already lit.',
+          message: 'This challenge is already solved.',
         };
       }
 
       if (cleaned.toLowerCase() !== challenge.flag.toLowerCase()) {
         return {
           status: 'wrong',
-          message: 'The seal holds. Try again.',
+          message: 'Incorrect flag. Try again.',
         };
       }
 
@@ -161,7 +160,7 @@ export function useCtfState() {
       const newBeacon: BeaconEvent = {
         id: `solve-${challenge.id}-${Date.now()}`,
         timestamp,
-        fellowship: 'Your Fellowship',
+        fellowship: 'Your Team',
         challengeTitle: challenge.title,
         region: challenge.region,
         points: awarded,
@@ -187,8 +186,8 @@ export function useCtfState() {
         pointsAwarded: awarded,
         isFirstLight,
         message: isFirstLight
-          ? `First Light claimed! +${awarded} Lore recorded.`
-          : `Seal broken. +${awarded} Lore recorded.`,
+          ? `First Blood! +${awarded} points awarded.`
+          : `Correct flag! +${awarded} points awarded.`,
       };
     },
     [state.secretWestGateUnlocked, state.solvedIds, state.unlockedHintIds, unlockSecretWestGate]
@@ -210,8 +209,8 @@ export function useCtfState() {
           ];
 
     const playerRow: Fellowship = {
-      id: 'your-fellowship',
-      name: 'Your Fellowship',
+      id: 'your-team',
+      name: 'Your Team',
       solved: state.solvedIds.length,
       firstLights: state.playerFirstLights,
       lastSolve: state.playerLastSolve ?? '—',

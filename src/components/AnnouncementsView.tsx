@@ -22,7 +22,7 @@ export function AnnouncementsView({ beacons }: AnnouncementsViewProps) {
       <div className="mb-8 flex flex-col justify-between gap-4 border-b border-[#242830] pb-6 sm:flex-row sm:items-end">
         <div>
           <p className="mb-1.5 font-[family-name:var(--font-mono)] text-[11px] tracking-[0.2em] uppercase text-[#85837B]">
-            Live Signal Telemetry · Amon Dîn Relay
+            Live Updates · Solve Feed
           </p>
           <h1
             id="beacons-heading"
@@ -33,12 +33,12 @@ export function AnnouncementsView({ beacons }: AnnouncementsViewProps) {
         </div>
 
         {/* Filter Buttons */}
-        <div className="flex items-center gap-2" role="tablist" aria-label="Filter beacon log">
+        <div className="flex items-center gap-2" role="tablist" aria-label="Filter announcements">
           {(
             [
-              { id: 'all', label: 'All Signals' },
-              { id: 'first_light', label: 'First Light' },
-              { id: 'player', label: 'Your Fellowship' },
+              { id: 'all', label: 'All Activity' },
+              { id: 'first_light', label: 'First Blood' },
+              { id: 'player', label: 'Your Team' },
             ] as const
           ).map((tab) => {
             const active = filter === tab.id;
@@ -68,7 +68,7 @@ export function AnnouncementsView({ beacons }: AnnouncementsViewProps) {
         <div className="flex items-center justify-between border-b border-[#242830] bg-[#16191F] px-4 py-2.5 font-[family-name:var(--font-mono)] text-[11px] text-[#85837B]">
           <div className="flex items-center gap-2">
             <Radio className="h-3.5 w-3.5 text-[#D4AF37]" aria-hidden="true" />
-            <span>palantir://beacons/stream</span>
+            <span>rivendell://activity/feed</span>
           </div>
           <span className="tabular-nums">{filtered.length} entries</span>
         </div>
@@ -77,7 +77,7 @@ export function AnnouncementsView({ beacons }: AnnouncementsViewProps) {
         <div className="divide-y divide-[#242830]/60 font-[family-name:var(--font-mono)] text-[13px] leading-relaxed">
           {filtered.length === 0 ? (
             <div className="px-5 py-10 text-center text-[#85837B]">
-              No beacons recorded for this filter yet.
+              No announcements or activity recorded yet.
             </div>
           ) : (
             filtered.map((event) => {
@@ -107,9 +107,9 @@ export function AnnouncementsView({ beacons }: AnnouncementsViewProps) {
                       <span className="text-[#D4AF37]/90">{event.message}</span>
                     ) : (
                       <>
-                        <span className="text-[#85837B]">lit the beacon at</span>
+                        <span className="text-[#85837B]">solved</span>
                         <span className="text-[#EAE6DC]">"{event.challengeTitle}"</span>
-                        <span className="tabular-nums text-[#D4AF37]">(+{event.points})</span>
+                        <span className="tabular-nums text-[#D4AF37]">(+{event.points} pts)</span>
                       </>
                     )}
                   </div>
@@ -121,7 +121,7 @@ export function AnnouncementsView({ beacons }: AnnouncementsViewProps) {
                     {event.isFirstLight && (
                       <span className="inline-flex items-center gap-1 rounded-sm border border-[#D4AF37]/40 bg-[#D4AF37]/12 px-1.5 py-0.5 text-[10px] tracking-wider uppercase text-[#D4AF37]">
                         <Flame className="h-2.5 w-2.5" aria-hidden="true" />
-                        First Light
+                        First Blood
                       </span>
                     )}
                   </div>

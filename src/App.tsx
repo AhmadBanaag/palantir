@@ -25,7 +25,7 @@ const TAB_TO_HASH: Record<ViewTab, string> = {
   leaderboards: '#/leaderboards',
   announcements: '#/announcements',
   profile: '#/profile',
-  'not-found': '#/null-stone',
+  'not-found': '#/404',
 };
 
 export function App() {
@@ -94,13 +94,13 @@ export function App() {
   const handleReset = useCallback(() => {
     resetProgress();
     setActiveChallengeId(null);
-    notify('Progress Cleared', 'All local seals and hints have been reset.', 'neutral');
+    notify('Progress Cleared', 'All local progress and hints have been reset.', 'neutral');
   }, [notify, resetProgress]);
 
   const handleWanderSecret = useCallback(() => {
     const newlyUnlocked = unlockSecretWestGate();
     if (newlyUnlocked) {
-      notify('The West Gate Awakens', 'A hidden intercept appeared under Moria.', 'gold');
+      notify('Bonus Challenge Unlocked', 'A hidden challenge is now available in Problems.', 'gold');
     }
   }, [notify, unlockSecretWestGate]);
 
@@ -159,7 +159,7 @@ export function App() {
         <footer className="border-t border-[#242830]/70 bg-[#0B0C0E]/90">
           <div className="mx-auto flex max-w-6xl flex-wrap items-center justify-between gap-3 px-4 py-4 font-[family-name:var(--font-mono)] text-[11px] text-[#85837B] sm:px-6">
             <span>RIVENDELL</span>
-            <span data-sigil="TUVMTE9Oe2ZyaWVuZH0=">
+            <span>
               @ 2026 Baden - Powell Society
             </span>
           </div>

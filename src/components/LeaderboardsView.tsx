@@ -56,7 +56,7 @@ export function LeaderboardsView({ fellowships }: LeaderboardsViewProps) {
     <section aria-labelledby="fellowships-heading" className="mx-auto max-w-6xl px-4 py-8 sm:px-6 sm:py-10">
       <div className="mb-8 border-b border-[#242830] pb-6">
         <p className="mb-1.5 font-[family-name:var(--font-mono)] text-[11px] tracking-[0.2em] uppercase text-[#85837B]">
-          Council Standings · Cumulative Lore
+          Team Standings · Score Progression
         </p>
         <h1
           id="fellowships-heading"
@@ -70,7 +70,7 @@ export function LeaderboardsView({ fellowships }: LeaderboardsViewProps) {
       <div className="mb-8 rounded-lg border border-[#242830] bg-[#121418] p-4 sm:p-6">
         <div className="mb-4 flex flex-wrap items-center justify-between gap-3">
           <h2 className="font-[family-name:var(--font-heading)] text-sm tracking-[0.1em] uppercase text-[#EAE6DC]">
-            Lore Progression Over Time
+            Score Progression Over Time
           </h2>
           <div className="flex flex-wrap items-center gap-4">
             {chartSeries.map((series, idx) => (
@@ -100,7 +100,7 @@ export function LeaderboardsView({ fellowships }: LeaderboardsViewProps) {
             viewBox={`0 0 ${width} ${height}`}
             className="h-auto w-full min-w-[520px]"
             role="img"
-            aria-label="Multi-line cumulative lore progression chart for top fellowships"
+            aria-label="Multi-line cumulative score progression chart for top teams"
             onMouseLeave={() => setHoverIdx(null)}
           >
             {/* Horizontal grid lines & Y labels */}
@@ -223,7 +223,7 @@ export function LeaderboardsView({ fellowships }: LeaderboardsViewProps) {
                 ))}
               </>
             ) : (
-              <span>Hover across the timeline to inspect cumulative lore snapshots.</span>
+              <span>Hover across the timeline to inspect score snapshots.</span>
             )}
           </div>
         </div>
@@ -235,11 +235,11 @@ export function LeaderboardsView({ fellowships }: LeaderboardsViewProps) {
           <thead>
             <tr className="border-b border-[#242830] bg-[#16191F] font-[family-name:var(--font-mono)] text-[11px] tracking-[0.12em] uppercase text-[#85837B]">
               <th className="px-4 py-3.5 font-medium">Rank</th>
-              <th className="px-4 py-3.5 font-medium">Fellowship</th>
+              <th className="px-4 py-3.5 font-medium">Team</th>
               <th className="px-4 py-3.5 font-medium">Solved</th>
-              <th className="px-4 py-3.5 font-medium">First Light</th>
+              <th className="px-4 py-3.5 font-medium">First Blood</th>
               <th className="px-4 py-3.5 font-medium">Last Solve</th>
-              <th className="px-4 py-3.5 text-right font-medium">Lore</th>
+              <th className="px-4 py-3.5 text-right font-medium">Points</th>
             </tr>
           </thead>
           <tbody className="divide-y divide-[#242830]/80">

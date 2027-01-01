@@ -1,12 +1,12 @@
 export type Region =
-  | 'The Shire'
-  | 'Rivendell'
-  | 'Moria'
-  | 'Isengard'
-  | 'Fangorn'
-  | 'Mordor';
+  | 'Warmup'
+  | 'Crypto'
+  | 'Reverse'
+  | 'Web'
+  | 'Steganography'
+  | 'Forensics';
 
-export type Difficulty = 'Hobbit' | 'Ranger' | 'Wizard' | 'Maia';
+export type Difficulty = 'Easy' | 'Medium' | 'Hard' | 'Insane';
 
 export type ViewTab = 'problems' | 'leaderboards' | 'announcements' | 'profile' | 'not-found';
 

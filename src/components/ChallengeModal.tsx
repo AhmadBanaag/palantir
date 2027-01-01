@@ -102,7 +102,7 @@ export function ChallengeModal({
       setFlaring(true);
       window.setTimeout(() => setFlaring(false), 600);
       setFlagInput('');
-      onNotify('The West Gate Awakens', 'A hidden intercept appeared under Moria.', 'gold');
+      onNotify('Bonus Challenge Unlocked', 'A hidden challenge is now available in Problems.', 'gold');
       return;
     }
 
@@ -127,8 +127,8 @@ export function ChallengeModal({
       setFlagInput('');
       window.setTimeout(() => setFlaring(false), 600);
       onNotify(
-        result.isFirstLight ? 'First Light Claimed' : 'Beacon Lit',
-        `${challenge.title} (+${result.pointsAwarded} Lore)`,
+        result.isFirstLight ? 'First Blood!' : 'Challenge Solved',
+        `${challenge.title} (+${result.pointsAwarded} pts)`,
         'gold'
       );
       return;
@@ -155,7 +155,6 @@ export function ChallengeModal({
         role="dialog"
         aria-modal="true"
         aria-labelledby="intercept-modal-title"
-        data-sigil="cGVkbyBtZWxsb24gYSBtaW5ubw=="
         className={`modal-panel relative max-h-[90vh] w-full max-w-2xl overflow-y-auto rounded-xl border border-[#242830] bg-[#121418] shadow-[0_24px_80px_rgba(0,0,0,0.85)] ${
           flaring ? 'animate-gold-flare' : ''
         }`}
@@ -164,11 +163,7 @@ export function ChallengeModal({
         <div className="flex items-start justify-between gap-4 border-b border-[#242830] bg-[#16191F] px-6 py-5">
           <div>
             <div className="mb-1.5 flex flex-wrap items-center gap-2 font-[family-name:var(--font-mono)] text-[11px] tracking-wider uppercase">
-              <span
-                className={
-                  challenge.region === 'Mordor' ? 'text-[#C44536]' : 'text-[#D4AF37]'
-                }
-              >
+              <span className="text-[#D4AF37]">
                 {challenge.region}
               </span>
               <span className="text-[#242830]">/</span>
@@ -178,7 +173,7 @@ export function ChallengeModal({
               {challenge.firstLightAvailable && !isSolved && (
                 <span className="inline-flex items-center gap-1 rounded-sm border border-[#D4AF37]/35 bg-[#D4AF37]/10 px-1.5 py-0.5 text-[10px] text-[#D4AF37]">
                   <Flame className="h-2.5 w-2.5" aria-hidden="true" />
-                  First Light Open
+                  First Blood Open
                 </span>
               )}
             </div>
@@ -193,7 +188,7 @@ export function ChallengeModal({
           <div className="flex items-center gap-4">
             <div className="text-right font-[family-name:var(--font-mono)]">
               <div className="text-sm font-semibold tabular-nums text-[#D4AF37]">
-                {potentialPoints} <span className="text-[10px] text-[#85837B]">LORE</span>
+                {potentialPoints} <span className="text-[10px] text-[#85837B]">PTS</span>
               </div>
               <div className="text-[11px] tabular-nums text-[#85837B]">
                 {solveCount} {solveCount === 1 ? 'solve' : 'solves'}
@@ -204,7 +199,7 @@ export function ChallengeModal({
               ref={closeBtnRef}
               type="button"
               onClick={onClose}
-              aria-label="Close intercept modal"
+              aria-label="Close challenge modal"
               className="cursor-pointer rounded-md border border-[#242830] bg-[#121418] p-1.5 text-[#85837B] transition-colors duration-150 hover:border-[#3A404D] hover:text-[#EAE6DC] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#D4AF37]"
             >
               <X className="h-4 w-4" aria-hidden="true" />
@@ -271,7 +266,7 @@ export function ChallengeModal({
                 className="flex w-full cursor-pointer items-center justify-between px-4 py-3 text-left transition-colors duration-150 hover:bg-[#16191F]"
               >
                 <span className="font-[family-name:var(--font-heading)] text-xs tracking-[0.1em] uppercase text-[#EAE6DC]">
-                  Council Whispers ({challenge.hints.length})
+                  Hints ({challenge.hints.length})
                 </span>
                 <ChevronDown
                   className={`h-4 w-4 text-[#85837B] transition-transform duration-150 ${
@@ -293,7 +288,7 @@ export function ChallengeModal({
                         {isUnlocked ? (
                           <div>
                             <div className="mb-1 font-[family-name:var(--font-mono)] text-[10px] tracking-wider uppercase text-[#D4AF37]">
-                              Whisper #{idx + 1} · Revealed (−{hint.cost} Lore)
+                              Hint #{idx + 1} · Revealed (−{hint.cost} pts)
                             </div>
                             <p className="text-[15px] leading-snug text-[#EAE6DC]/90">
                               {hint.text}
@@ -302,8 +297,8 @@ export function ChallengeModal({
                         ) : (
                           <div className="flex flex-wrap items-center justify-between gap-3">
                             <span className="font-[family-name:var(--font-mono)] text-xs text-[#85837B]">
-                              Whisper #{idx + 1} — revealing deducts{' '}
-                              <strong className="text-[#EAE6DC]">{hint.cost} Lore</strong>
+                              Hint #{idx + 1} — revealing deducts{' '}
+                              <strong className="text-[#EAE6DC]">{hint.cost} pts</strong>
                             </span>
                             <button
                               type="button"
@@ -329,7 +324,7 @@ export function ChallengeModal({
               htmlFor="seal-input"
               className="block font-[family-name:var(--font-heading)] text-xs tracking-[0.1em] uppercase text-[#85837B]"
             >
-              {isSolved ? 'Seal Recorded' : 'Submit Intercepted Seal'}
+              {isSolved ? 'Flag Captured' : 'Submit Flag'}
             </label>
 
             <div className={`flex flex-col gap-2.5 sm:flex-row ${shaking ? 'animate-seal-shake' : ''}`}>
@@ -347,7 +342,7 @@ export function ChallengeModal({
                     setFlagInput(e.target.value);
                     if (feedback) setFeedback(null);
                   }}
-                  placeholder={isSolved ? challenge.flag : 'MELLON{...}'}
+                  placeholder={isSolved ? challenge.flag : 'RIVENDELL{...}'}
                   autoComplete="off"
                   spellCheck={false}
                   className="w-full rounded-md border border-[#242830] bg-[#0B0C0E] py-2.5 pr-3.5 pl-9 font-[family-name:var(--font-mono)] text-sm text-[#EAE6DC] placeholder:text-[#85837B]/60 transition-colors duration-150 focus:border-[#D4AF37]/70 focus:outline-none"
@@ -357,7 +352,7 @@ export function ChallengeModal({
                 type="submit"
                 className="cursor-pointer rounded-md border border-[#D4AF37]/60 bg-[#D4AF37]/15 px-5 py-2.5 font-[family-name:var(--font-heading)] text-xs font-semibold tracking-[0.12em] uppercase text-[#D4AF37] transition-colors duration-150 hover:bg-[#D4AF37]/25 active:scale-[0.98] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#D4AF37]"
               >
-                Submit Seal
+                Submit Flag
               </button>
             </div>
 
@@ -375,7 +370,7 @@ export function ChallengeModal({
 
             {isSolved && !feedback && (
               <p className="font-[family-name:var(--font-mono)] text-xs text-[#D4AF37]/90">
-                Beacon lit. You may still enter phrases into this console.
+                Challenge solved.
               </p>
             )}
           </form>
