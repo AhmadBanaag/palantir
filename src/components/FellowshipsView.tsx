@@ -62,7 +62,7 @@ export function FellowshipsView({ fellowships }: FellowshipsViewProps) {
           id="fellowships-heading"
           className="font-[family-name:var(--font-display)] text-2xl tracking-[0.06em] text-[#EAE6DC] sm:text-3xl"
         >
-          Fellowships
+          Leaderboards
         </h1>
       </div>
 

@@ -28,7 +28,7 @@ export function BeaconsView({ beacons }: BeaconsViewProps) {
             id="beacons-heading"
             className="font-[family-name:var(--font-display)] text-2xl tracking-[0.06em] text-[#EAE6DC] sm:text-3xl"
           >
-            Beacons
+            Announcements
           </h1>
         </div>
 

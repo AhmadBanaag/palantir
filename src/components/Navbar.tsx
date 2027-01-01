@@ -9,10 +9,10 @@ interface NavbarProps {
 }
 
 const NAV_TABS: { id: Exclude<ViewTab, 'lost'>; label: string }[] = [
-  { id: 'realms', label: 'Realms' },
-  { id: 'fellowships', label: 'Fellowships' },
-  { id: 'beacons', label: 'Beacons' },
-  { id: 'chronicle', label: 'Chronicle' },
+  { id: 'realms', label: 'Problems' },
+  { id: 'fellowships', label: 'Leaderboards' },
+  { id: 'beacons', label: 'Announcements' },
+  { id: 'chronicle', label: 'Profile' },
 ];
 
 export function Navbar({ activeTab, onSelectTab, totalScore, playerRank }: NavbarProps) {
@@ -35,7 +35,7 @@ export function Navbar({ activeTab, onSelectTab, totalScore, playerRank }: Navba
           type="button"
           onClick={() => onSelectTab('realms')}
           className="group flex cursor-pointer items-center gap-3 rounded-md py-1 text-left focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#D4AF37]"
-          aria-label="Mellon — return to Realms"
+          aria-label="Rivendell — return to Problems"
         >
           <svg
             width="28"
@@ -65,7 +65,7 @@ export function Navbar({ activeTab, onSelectTab, totalScore, playerRank }: Navba
             <circle cx="16" cy="16" r="2.2" fill="currentColor" />
           </svg>
           <span className="font-[family-name:var(--font-display)] text-xl tracking-[0.14em] text-[#EAE6DC] sm:text-[22px]">
-            Mellon
+            Rivendell
           </span>
         </button>
 
@@ -117,7 +117,7 @@ export function Navbar({ activeTab, onSelectTab, totalScore, playerRank }: Navba
             type="button"
             onClick={() => onSelectTab('fellowships')}
             className="flex cursor-pointer items-center gap-2.5 rounded-md border border-[#242830] bg-[#121418] px-3 py-1.5 transition-colors duration-150 hover:border-[#D4AF37]/40 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#D4AF37]"
-            title="View Fellowship standings"
+            title="View Leaderboards"
           >
             <span className="font-[family-name:var(--font-mono)] text-[11px] tracking-wider text-[#85837B]">
               #{playerRank}

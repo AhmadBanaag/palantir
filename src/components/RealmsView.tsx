@@ -50,7 +50,7 @@ export function RealmsView({
             id="realms-heading"
             className="font-[family-name:var(--font-display)] text-2xl tracking-[0.06em] text-[#EAE6DC] sm:text-3xl"
           >
-            The Realms
+            Problems
           </h1>
         </div>
 
@@ -141,6 +141,13 @@ export function RealmsView({
       </div>
 
       {/* Challenge Cards Grid */}
+      {filtered.length === 0 ? (
+        <div className="rounded-lg border border-[#242830] bg-[#121418] px-6 py-14 text-center">
+          <p className="font-[family-name:var(--font-mono)] text-xs tracking-wider uppercase text-[#85837B]">
+            No challenges available{selectedRegion !== 'All' ? ` in ${selectedRegion}` : ''}.
+          </p>
+        </div>
+      ) : (
       <div className="grid grid-cols-1 gap-4 sm:grid-cols-2 lg:grid-cols-3">
         {filtered.map((challenge) => {
           const isSolved = solvedIds.includes(challenge.id);
@@ -270,6 +277,7 @@ export function RealmsView({
           );
         })}
       </div>
+      )}
     </section>
   );
 }

@@ -13,12 +13,20 @@ import { printConsoleArgClue } from './utils/arg';
 
 function parseHashToTab(hash: string): ViewTab {
   const cleaned = hash.replace(/^#\/?/, '').trim().toLowerCase();
-  if (!cleaned || cleaned === 'realms') return 'realms';
-  if (cleaned === 'fellowships') return 'fellowships';
-  if (cleaned === 'beacons') return 'beacons';
-  if (cleaned === 'chronicle') return 'chronicle';
+  if (!cleaned || cleaned === 'problems' || cleaned === 'realms') return 'realms';
+  if (cleaned === 'leaderboards' || cleaned === 'fellowships') return 'fellowships';
+  if (cleaned === 'announcements' || cleaned === 'beacons') return 'beacons';
+  if (cleaned === 'profile' || cleaned === 'chronicle') return 'chronicle';
   return 'lost';
 }
+
+const TAB_TO_HASH: Record<ViewTab, string> = {
+  realms: '#/problems',
+  fellowships: '#/leaderboards',
+  beacons: '#/announcements',
+  chronicle: '#/profile',
+  lost: '#/null-stone',
+};
 
 export function App() {
   const [activeTab, setActiveTab] = useState<ViewTab>(() =>
@@ -58,7 +66,7 @@ export function App() {
 
   const navigateTo = useCallback((tab: ViewTab) => {
     setActiveTab(tab);
-    const targetHash = tab === 'lost' ? '#/null-stone' : `#/${tab}`;
+    const targetHash = TAB_TO_HASH[tab];
     if (window.location.hash !== targetHash) {
       window.history.pushState(null, '', targetHash);
     }
@@ -153,7 +161,7 @@ export function App() {
 
         <footer className="border-t border-[#242830]/70 bg-[#0B0C0E]/90">
           <div className="mx-auto flex max-w-6xl flex-wrap items-center justify-between gap-3 px-4 py-4 font-[family-name:var(--font-mono)] text-[11px] text-[#85837B] sm:px-6">
-            <span>MELLON // THIRD AGE INTERCEPT PORTAL</span>
+            <span>RIVENDELL // THIRD AGE INTERCEPT PORTAL</span>
             <span data-sigil="TUVMTE9Oe2ZyaWVuZH0=">
               PALANTÍR-07 · WATCHING THE WEST
             </span>
