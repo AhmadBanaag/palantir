@@ -8,6 +8,7 @@ import { NotFoundView } from './components/NotFoundView';
 import { ChallengeModal } from './components/ChallengeModal';
 import { ToastStack } from './components/ToastStack';
 import { UnavailableView } from './components/UnavailableView';
+import { AdminLoginModal } from './components/AdminLoginModal';
 import { AdminLayout } from './components/admin/AdminLayout';
 import { AdminOverviewPage } from './components/admin/AdminOverviewPage';
 import { AdminProblemsPage } from './components/admin/AdminProblemsPage';
@@ -17,6 +18,7 @@ import { AdminAnnouncementsPage } from './components/admin/AdminAnnouncementsPag
 import { AdminSettingsPage } from './components/admin/AdminSettingsPage';
 import { useCtfState } from './hooks/useCtfState';
 import type { AdminTab, Challenge, ToastMessage, ViewTab } from './types/ctf';
+import { isAdminAuthenticated, setAdminAuthenticated } from './utils/adminAuth';
 import { printConsoleArgClue } from './utils/ctfUtils';
 
 type AppRoute =
@@ -63,6 +65,8 @@ export function App() {
   const [activeChallengeId, setActiveChallengeId] = useState<string | null>(null);
   const [previewChallenge, setPreviewChallenge] = useState<Challenge | null>(null);
   const [toasts, setToasts] = useState<ToastMessage[]>([]);
+  const [isAdminAuthed, setIsAdminAuthed] = useState<boolean>(() => isAdminAuthenticated());
+  const [loginModalOpen, setLoginModalOpen] = useState(false);
 
   const {
     state,
@@ -158,14 +162,38 @@ export function App() {
     }
   }, [notify, unlockSecretWestGate]);
 
-  // Admin routes stay accessible even when the public portal is offline
+  const handleAdminLoginSuccess = useCallback(() => {
+    setAdminAuthenticated(true);
+    setIsAdminAuthed(true);
+    setLoginModalOpen(false);
+    navigateToAdmin('overview');
+  }, [navigateToAdmin]);
+
+  const handleAdminSignOut = useCallback(() => {
+    setAdminAuthenticated(false);
+    setIsAdminAuthed(false);
+    navigateToPlayer('problems');
+  }, [navigateToPlayer]);
+
+  // Admin routes stay accessible even when the public portal is offline (gated by login)
   if (route.mode === 'admin') {
+    if (!isAdminAuthed) {
+      return (
+        <AdminLoginModal
+          standalone
+          onSuccess={handleAdminLoginSuccess}
+          onClose={() => navigateToPlayer('problems')}
+        />
+      );
+    }
+
     return (
       <>
         <AdminLayout
           activeTab={route.tab}
           onSelectTab={navigateToAdmin}
           onExitAdmin={() => navigateToPlayer('problems')}
+          onSignOut={handleAdminSignOut}
           siteUnavailable={state.settings.siteUnavailable}
           leaderboardFrozen={state.settings.leaderboardFrozen}
         >
@@ -277,10 +305,25 @@ export function App() {
 
   if (isSiteUnavailable) {
     return (
-      <UnavailableView
-        headline={state.settings.offlineHeadline}
-        subtext={state.settings.offlineSubtext}
-      />
+      <>
+        <UnavailableView
+          headline={state.settings.offlineHeadline}
+          subtext={state.settings.offlineSubtext}
+          onOpenLogin={() => {
+            if (isAdminAuthed) {
+              navigateToAdmin('overview');
+            } else {
+              setLoginModalOpen(true);
+            }
+          }}
+        />
+        {loginModalOpen && (
+          <AdminLoginModal
+            onSuccess={handleAdminLoginSuccess}
+            onClose={() => setLoginModalOpen(false)}
+          />
+        )}
+      </>
     );
   }
 

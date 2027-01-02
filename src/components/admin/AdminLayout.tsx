@@ -3,6 +3,7 @@ import {
   ExternalLink,
   FileCode2,
   LayoutDashboard,
+  LogOut,
   Megaphone,
   ScrollText,
   Settings,
@@ -14,6 +15,7 @@ interface AdminLayoutProps {
   activeTab: AdminTab;
   onSelectTab: (tab: AdminTab) => void;
   onExitAdmin: () => void;
+  onSignOut: () => void;
   siteUnavailable: boolean;
   leaderboardFrozen: boolean;
   children: ReactNode;
@@ -32,6 +34,7 @@ export function AdminLayout({
   activeTab,
   onSelectTab,
   onExitAdmin,
+  onSignOut,
   siteUnavailable,
   leaderboardFrozen,
   children,
@@ -113,6 +116,15 @@ export function AdminLayout({
             <ExternalLink className="h-3.5 w-3.5" aria-hidden="true" />
             Player View
           </button>
+
+          <button
+            type="button"
+            onClick={onSignOut}
+            className="flex w-full cursor-pointer items-center justify-center gap-2 rounded-md border border-[#242830] bg-[#0B0C0E] px-3 py-2 font-[family-name:var(--font-mono)] text-[11px] tracking-wider uppercase text-[#85837B] hover:border-[#C44536]/50 hover:text-[#E07A6D]"
+          >
+            <LogOut className="h-3.5 w-3.5" aria-hidden="true" />
+            Sign Out
+          </button>
         </div>
       </aside>
 
@@ -144,6 +156,14 @@ export function AdminLayout({
                 className="cursor-pointer rounded-md border border-[#242830] bg-[#121418] p-1.5 text-[#85837B] hover:text-[#EAE6DC]"
               >
                 <ExternalLink className="h-3.5 w-3.5" aria-hidden="true" />
+              </button>
+              <button
+                type="button"
+                onClick={onSignOut}
+                aria-label="Sign Out"
+                className="cursor-pointer rounded-md border border-[#242830] bg-[#121418] p-1.5 text-[#85837B] hover:text-[#E07A6D]"
+              >
+                <LogOut className="h-3.5 w-3.5" aria-hidden="true" />
               </button>
             </div>
           </div>
