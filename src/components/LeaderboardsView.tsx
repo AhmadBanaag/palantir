@@ -237,7 +237,7 @@ export function LeaderboardsView({ fellowships }: LeaderboardsViewProps) {
               <th className="px-4 py-3.5 font-medium">Rank</th>
               <th className="px-4 py-3.5 font-medium">Team</th>
               <th className="px-4 py-3.5 font-medium">Solved</th>
-              <th className="px-4 py-3.5 font-medium">First Blood</th>
+              <th className="px-4 py-3.5 font-medium">First Seeker</th>
               <th className="px-4 py-3.5 font-medium">Last Solve</th>
               <th className="px-4 py-3.5 text-right font-medium">Points</th>
             </tr>

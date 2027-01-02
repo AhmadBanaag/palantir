@@ -35,7 +35,7 @@ export function AdminSettingsPage({
 
   const handleExportCsv = () => {
     const rows = [
-      'rank,team,solved,first_bloods,last_solve,points',
+      'rank,team,solved,first_seekers,last_solve,points',
       ...teams.map(
         (t, i) =>
           `${i + 1},"${t.name.replace(/"/g, '""')}",${t.solved},${t.firstLights},"${t.lastSolve}",${t.points}`
@@ -164,7 +164,7 @@ export function AdminSettingsPage({
 
             <div>
               <label className="mb-1 block font-[family-name:var(--font-mono)] text-[11px] uppercase text-[#85837B]">
-                1st Blood +
+                1st Seeker +
               </label>
               <input
                 type="number"

@@ -48,7 +48,7 @@ export function AnnouncementsView({
           {(
             [
               { id: 'all', label: 'All Activity' },
-              { id: 'first_light', label: 'First Blood' },
+              { id: 'first_light', label: 'First Seeker' },
               { id: 'player', label: 'Your Team' },
             ] as const
           ).map((tab) => {
@@ -169,7 +169,7 @@ export function AnnouncementsView({
                     {event.isFirstLight && (
                       <span className="inline-flex items-center gap-1 rounded-sm border border-[#D4AF37]/40 bg-[#D4AF37]/12 px-1.5 py-0.5 text-[10px] tracking-wider uppercase text-[#D4AF37]">
                         <Flame className="h-2.5 w-2.5" aria-hidden="true" />
-                        First Blood
+                        First Seeker
                       </span>
                     )}
                   </div>

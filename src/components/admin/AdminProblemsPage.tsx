@@ -534,7 +534,7 @@ export function AdminProblemsPage({
                     }
                     className="accent-[#D4AF37]"
                   />
-                  First Blood open
+                  First Seeker open
                 </label>
                 <label className="flex cursor-pointer items-center gap-2">
                   <input

@@ -91,7 +91,7 @@ export function ProfileView({ onResetProgress }: ProfileViewProps) {
               <li className="flex gap-2.5">
                 <span className="mt-2 h-1.5 w-1.5 shrink-0 rounded-full bg-[#D4AF37]" aria-hidden="true" />
                 <span>
-                  Being the first to solve a challenge awards a <strong className="font-normal text-[#D4AF37]">First Blood</strong>{' '}
+                  Being the first to solve a challenge awards a <strong className="font-normal text-[#D4AF37]">First Seeker</strong>{' '}
                   badge on the Announcements feed and Leaderboard.
                 </span>
               </li>

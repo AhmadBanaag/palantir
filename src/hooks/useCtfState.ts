@@ -277,7 +277,7 @@ export function useCtfState() {
         pointsAwarded: awarded,
         isFirstLight,
         message: isFirstLight
-          ? `First Blood! +${awarded} points awarded.`
+          ? `First Seeker! +${awarded} points awarded.`
           : `Correct flag! +${awarded} points awarded.`,
       };
     },

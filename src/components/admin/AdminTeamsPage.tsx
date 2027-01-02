@@ -225,7 +225,7 @@ export function AdminTeamsPage({
                   </div>
                 </div>
                 <div className="rounded-md border border-[#242830] bg-[#0E1014] p-3">
-                  <div className="text-[10px] uppercase text-[#85837B]">1st Blood</div>
+                  <div className="text-[10px] uppercase text-[#85837B]">1st Seeker</div>
                   <div className="mt-1 text-base font-semibold tabular-nums text-[#EAE6DC]">
                     {selectedTeam.firstLights}
                   </div>

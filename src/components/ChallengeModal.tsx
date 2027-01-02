@@ -127,7 +127,7 @@ export function ChallengeModal({
       setFlagInput('');
       window.setTimeout(() => setFlaring(false), 600);
       onNotify(
-        result.isFirstLight ? 'First Blood!' : 'Challenge Solved',
+        result.isFirstLight ? 'First Seeker!' : 'Challenge Solved',
         `${challenge.title} (+${result.pointsAwarded} pts)`,
         'gold'
       );
@@ -173,7 +173,7 @@ export function ChallengeModal({
               {challenge.firstLightAvailable && !isSolved && (
                 <span className="inline-flex items-center gap-1 rounded-sm border border-[#D4AF37]/35 bg-[#D4AF37]/10 px-1.5 py-0.5 text-[10px] text-[#D4AF37]">
                   <Flame className="h-2.5 w-2.5" aria-hidden="true" />
-                  First Blood Open
+                  First Seeker Open
                 </span>
               )}
             </div>
