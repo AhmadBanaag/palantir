@@ -8,24 +8,47 @@ import { NotFoundView } from './components/NotFoundView';
 import { ChallengeModal } from './components/ChallengeModal';
 import { ToastStack } from './components/ToastStack';
 import { UnavailableView } from './components/UnavailableView';
+import { AdminLayout } from './components/admin/AdminLayout';
+import { AdminOverviewPage } from './components/admin/AdminOverviewPage';
+import { AdminProblemsPage } from './components/admin/AdminProblemsPage';
+import { AdminTeamsPage } from './components/admin/AdminTeamsPage';
+import { AdminSubmissionsPage } from './components/admin/AdminSubmissionsPage';
+import { AdminAnnouncementsPage } from './components/admin/AdminAnnouncementsPage';
+import { AdminSettingsPage } from './components/admin/AdminSettingsPage';
 import { useCtfState } from './hooks/useCtfState';
-import type { Challenge, ToastMessage, ViewTab } from './types/ctf';
+import type { AdminTab, Challenge, ToastMessage, ViewTab } from './types/ctf';
 import { printConsoleArgClue } from './utils/ctfUtils';
 
-// Set to true to show the custom "Website Unavailable" page (or set VITE_SITE_UNAVAILABLE=true in Vercel)
-const FORCE_UNAVAILABLE = true;
-const isSiteUnavailable = FORCE_UNAVAILABLE || import.meta.env.VITE_SITE_UNAVAILABLE === 'true';
+type AppRoute =
+  | { mode: 'player'; tab: ViewTab }
+  | { mode: 'admin'; tab: AdminTab };
 
-function parseHashToTab(hash: string): ViewTab {
+const ADMIN_TABS: AdminTab[] = [
+  'overview',
+  'problems',
+  'teams',
+  'submissions',
+  'announcements',
+  'settings',
+];
+
+function parseHashToRoute(hash: string): AppRoute {
   const cleaned = hash.replace(/^#\/?/, '').trim().toLowerCase();
-  if (!cleaned || cleaned === 'problems') return 'problems';
-  if (cleaned === 'leaderboards') return 'leaderboards';
-  if (cleaned === 'announcements') return 'announcements';
-  if (cleaned === 'profile') return 'profile';
-  return 'not-found';
+  if (cleaned === 'admin' || cleaned.startsWith('admin/')) {
+    const sub = cleaned.split('/')[1] as AdminTab | undefined;
+    if (sub && ADMIN_TABS.includes(sub)) {
+      return { mode: 'admin', tab: sub };
+    }
+    return { mode: 'admin', tab: 'overview' };
+  }
+  if (!cleaned || cleaned === 'problems') return { mode: 'player', tab: 'problems' };
+  if (cleaned === 'leaderboards') return { mode: 'player', tab: 'leaderboards' };
+  if (cleaned === 'announcements') return { mode: 'player', tab: 'announcements' };
+  if (cleaned === 'profile') return { mode: 'player', tab: 'profile' };
+  return { mode: 'player', tab: 'not-found' };
 }
 
-const TAB_TO_HASH: Record<ViewTab, string> = {
+const PLAYER_TAB_TO_HASH: Record<ViewTab, string> = {
   problems: '#/problems',
   leaderboards: '#/leaderboards',
   announcements: '#/announcements',
@@ -34,10 +57,11 @@ const TAB_TO_HASH: Record<ViewTab, string> = {
 };
 
 export function App() {
-  const [activeTab, setActiveTab] = useState<ViewTab>(() =>
-    parseHashToTab(window.location.hash)
+  const [route, setRoute] = useState<AppRoute>(() =>
+    parseHashToRoute(window.location.hash)
   );
   const [activeChallengeId, setActiveChallengeId] = useState<string | null>(null);
+  const [previewChallenge, setPreviewChallenge] = useState<Challenge | null>(null);
   const [toasts, setToasts] = useState<ToastMessage[]>([]);
 
   const {
@@ -45,6 +69,7 @@ export function App() {
     visibleChallenges,
     totalScore,
     fellowships,
+    allTeams,
     beacons,
     isChallengeLocked,
     getPrerequisiteTitle,
@@ -52,25 +77,47 @@ export function App() {
     unlockSecretWestGate,
     submitSeal,
     resetProgress,
+    saveChallenge,
+    deleteChallenge,
+    setChallengeStatus,
+    saveTeam,
+    deleteTeam,
+    adjustTeamScore,
+    setTeamStatus,
+    overrideSubmission,
+    saveAnnouncement,
+    togglePinAnnouncement,
+    deleteAnnouncement,
+    deleteBeaconEvent,
+    updateSettings,
+    importEventData,
+    exportEventData,
   } = useCtfState();
 
-  // Easter Egg #1: DevTools Console Clue on mount
   useEffect(() => {
     printConsoleArgClue();
   }, []);
 
-  // Sync with browser hash navigation (enables custom 404 for unknown routes)
   useEffect(() => {
     const onHashChange = () => {
-      setActiveTab(parseHashToTab(window.location.hash));
+      setRoute(parseHashToRoute(window.location.hash));
     };
     window.addEventListener('hashchange', onHashChange);
     return () => window.removeEventListener('hashchange', onHashChange);
   }, []);
 
-  const navigateTo = useCallback((tab: ViewTab) => {
-    setActiveTab(tab);
-    const targetHash = TAB_TO_HASH[tab];
+  const navigateToPlayer = useCallback((tab: ViewTab) => {
+    setRoute({ mode: 'player', tab });
+    const targetHash = PLAYER_TAB_TO_HASH[tab];
+    if (window.location.hash !== targetHash) {
+      window.history.pushState(null, '', targetHash);
+    }
+    window.scrollTo({ top: 0, behavior: 'instant' as ScrollBehavior });
+  }, []);
+
+  const navigateToAdmin = useCallback((tab: AdminTab) => {
+    setRoute({ mode: 'admin', tab });
+    const targetHash = tab === 'overview' ? '#/admin' : `#/admin/${tab}`;
     if (window.location.hash !== targetHash) {
       window.history.pushState(null, '', targetHash);
     }
@@ -92,9 +139,11 @@ export function App() {
     setToasts((prev) => prev.filter((t) => t.id !== id));
   }, []);
 
-  const activeChallenge: Challenge | null = activeChallengeId
-    ? visibleChallenges.find((c) => c.id === activeChallengeId) ?? null
-    : null;
+  const activeChallenge: Challenge | null =
+    previewChallenge ??
+    (activeChallengeId
+      ? visibleChallenges.find((c) => c.id === activeChallengeId) ?? null
+      : null);
 
   const handleReset = useCallback(() => {
     resetProgress();
@@ -109,9 +158,133 @@ export function App() {
     }
   }, [notify, unlockSecretWestGate]);
 
-  if (isSiteUnavailable) {
-    return <UnavailableView />;
+  // Admin routes stay accessible even when the public portal is offline
+  if (route.mode === 'admin') {
+    return (
+      <>
+        <AdminLayout
+          activeTab={route.tab}
+          onSelectTab={navigateToAdmin}
+          onExitAdmin={() => navigateToPlayer('problems')}
+          siteUnavailable={state.settings.siteUnavailable}
+          leaderboardFrozen={state.settings.leaderboardFrozen}
+        >
+          {route.tab === 'overview' && (
+            <AdminOverviewPage
+              challenges={state.challenges}
+              teams={allTeams}
+              submissions={state.submissions}
+              settings={state.settings}
+              onUpdateSettings={updateSettings}
+              onNavigate={navigateToAdmin}
+            />
+          )}
+
+          {route.tab === 'problems' && (
+            <AdminProblemsPage
+              challenges={state.challenges}
+              flagPrefix={state.settings.flagPrefix}
+              onSaveChallenge={(c) => {
+                saveChallenge(c);
+                notify('Problem Saved', c.title, 'gold');
+              }}
+              onDeleteChallenge={(id) => {
+                deleteChallenge(id);
+                notify('Problem Deleted', undefined, 'neutral');
+              }}
+              onSetStatus={setChallengeStatus}
+              onPreviewChallenge={(c) => setPreviewChallenge(c)}
+            />
+          )}
+
+          {route.tab === 'teams' && (
+            <AdminTeamsPage
+              teams={allTeams}
+              submissions={state.submissions}
+              onSaveTeam={(t) => {
+                saveTeam(t);
+                notify('Team Added', t.name, 'gold');
+              }}
+              onDeleteTeam={(id) => {
+                deleteTeam(id);
+                notify('Team Removed', undefined, 'neutral');
+              }}
+              onAdjustScore={(id, delta, note) => {
+                adjustTeamScore(id, delta, note);
+                notify('Score Updated', `${delta > 0 ? '+' : ''}${delta} pts`, 'gold');
+              }}
+              onSetStatus={setTeamStatus}
+            />
+          )}
+
+          {route.tab === 'submissions' && (
+            <AdminSubmissionsPage
+              submissions={state.submissions}
+              onOverrideSubmission={overrideSubmission}
+            />
+          )}
+
+          {route.tab === 'announcements' && (
+            <AdminAnnouncementsPage
+              announcements={state.announcements}
+              beacons={beacons}
+              showSolveFeed={state.settings.showSolveFeed}
+              onSaveAnnouncement={(item) => {
+                saveAnnouncement(item);
+                notify('Announcement Posted', item.title, 'gold');
+              }}
+              onTogglePin={togglePinAnnouncement}
+              onDeleteAnnouncement={deleteAnnouncement}
+              onDeleteBeacon={deleteBeaconEvent}
+              onToggleSolveFeed={(show) => updateSettings({ showSolveFeed: show })}
+            />
+          )}
+
+          {route.tab === 'settings' && (
+            <AdminSettingsPage
+              settings={state.settings}
+              teams={allTeams}
+              onUpdateSettings={updateSettings}
+              onExportJson={exportEventData}
+              onImportJson={importEventData}
+              onNotify={notify}
+            />
+          )}
+        </AdminLayout>
+
+        {activeChallenge && (
+          <ChallengeModal
+            challenge={activeChallenge}
+            isSolved={state.solvedIds.includes(activeChallenge.id)}
+            unlockedHintIds={state.unlockedHintIds}
+            onUnlockHint={unlockHint}
+            onSubmitSeal={submitSeal}
+            onClose={() => {
+              setPreviewChallenge(null);
+              setActiveChallengeId(null);
+            }}
+            onNotify={notify}
+          />
+        )}
+
+        <ToastStack toasts={toasts} onDismiss={dismissToast} />
+      </>
+    );
   }
+
+  const isSiteUnavailable =
+    state.settings.siteUnavailable || import.meta.env.VITE_SITE_UNAVAILABLE === 'true';
+
+  if (isSiteUnavailable) {
+    return (
+      <UnavailableView
+        headline={state.settings.offlineHeadline}
+        subtext={state.settings.offlineSubtext}
+      />
+    );
+  }
+
+  const activeTab = route.tab;
 
   return (
     <div className="relative flex min-h-screen flex-col bg-[#0B0C0E] text-[#EAE6DC]">
@@ -126,10 +299,7 @@ export function App() {
       />
 
       <div className="relative z-10 flex min-h-screen flex-col">
-        <Navbar
-          activeTab={activeTab}
-          onSelectTab={navigateTo}
-        />
+        <Navbar activeTab={activeTab} onSelectTab={navigateToPlayer} />
 
         <main className="flex-1">
           {activeTab === 'problems' && (
@@ -147,18 +317,24 @@ export function App() {
             <LeaderboardsView fellowships={fellowships} />
           )}
 
-          {activeTab === 'announcements' && <AnnouncementsView beacons={beacons} />}
+          {activeTab === 'announcements' && (
+            <AnnouncementsView
+              beacons={beacons}
+              announcements={state.announcements}
+              showSolveFeed={state.settings.showSolveFeed}
+            />
+          )}
 
           {activeTab === 'profile' && (
             <ProfileView
               onResetProgress={handleReset}
-              onWanderToLost={() => navigateTo('not-found')}
+              onWanderToLost={() => navigateToPlayer('not-found')}
             />
           )}
 
           {activeTab === 'not-found' && (
             <NotFoundView
-              onReturnProblems={() => navigateTo('problems')}
+              onReturnProblems={() => navigateToPlayer('problems')}
               onUnlockSecret={handleWanderSecret}
               secretUnlocked={state.secretWestGateUnlocked}
             />
@@ -168,9 +344,7 @@ export function App() {
         <footer className="border-t border-[#242830]/70 bg-[#0B0C0E]/90">
           <div className="mx-auto flex max-w-6xl flex-wrap items-center justify-between gap-3 px-4 py-4 font-[family-name:var(--font-mono)] text-[11px] text-[#85837B] sm:px-6">
             <span>RIVENDELL</span>
-            <span>
-              @ 2026 Baden - Powell Society
-            </span>
+            <span>@ 2026 Baden - Powell Society</span>
           </div>
         </footer>
       </div>
@@ -182,7 +356,10 @@ export function App() {
           unlockedHintIds={state.unlockedHintIds}
           onUnlockHint={unlockHint}
           onSubmitSeal={submitSeal}
-          onClose={() => setActiveChallengeId(null)}
+          onClose={() => {
+            setPreviewChallenge(null);
+            setActiveChallengeId(null);
+          }}
           onNotify={notify}
         />
       )}

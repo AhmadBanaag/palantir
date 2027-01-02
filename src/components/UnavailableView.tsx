@@ -1,4 +1,12 @@
-export function UnavailableView() {
+interface UnavailableViewProps {
+  headline?: string;
+  subtext?: string;
+}
+
+export function UnavailableView({
+  headline = 'Rivendell is currently offline.',
+  subtext = 'Return from time to time, traveler, for the portal may reveal itself at any moment.',
+}: UnavailableViewProps) {
   return (
     <div className="relative flex min-h-screen flex-col bg-[#0B0C0E] text-[#EAE6DC]">
       {/* Subtle radial vignette & faint film-grain texture overlays */}
@@ -28,11 +36,11 @@ export function UnavailableView() {
               id="unavailable-heading"
               className="mb-5 font-[family-name:var(--font-display)] text-3xl leading-tight tracking-[0.04em] text-[#EAE6DC] sm:text-5xl"
             >
-              Rivendell is currently offline.
+              {headline}
             </h1>
 
             <p className="max-w-prose text-lg leading-relaxed text-[#A09D94]">
-              Return from time to time, traveler, for the portal may reveal itself at any moment.
+              {subtext}
             </p>
           </section>
         </main>

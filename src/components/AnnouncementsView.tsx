@@ -1,15 +1,26 @@
 import { useMemo, useState } from 'react';
-import { Flame, Radio } from 'lucide-react';
-import type { BeaconEvent } from '../types/ctf';
+import { Flame, Pin, Radio } from 'lucide-react';
+import type { BeaconEvent, OfficialAnnouncement } from '../types/ctf';
 
 interface AnnouncementsViewProps {
   beacons: BeaconEvent[];
+  announcements?: OfficialAnnouncement[];
+  showSolveFeed?: boolean;
 }
 
 type FeedFilter = 'all' | 'first_light' | 'player';
 
-export function AnnouncementsView({ beacons }: AnnouncementsViewProps) {
+export function AnnouncementsView({
+  beacons,
+  announcements = [],
+  showSolveFeed = true,
+}: AnnouncementsViewProps) {
   const [filter, setFilter] = useState<FeedFilter>('all');
+
+  const sortedAnnouncements = useMemo(
+    () => [...announcements].sort((a, b) => Number(b.pinned) - Number(a.pinned)),
+    [announcements]
+  );
 
   const filtered = useMemo(() => {
     if (filter === 'first_light') return beacons.filter((b) => b.isFirstLight);
@@ -62,7 +73,44 @@ export function AnnouncementsView({ beacons }: AnnouncementsViewProps) {
         </div>
       </div>
 
+      {/* Official Organizer Announcements */}
+      {sortedAnnouncements.length > 0 && (
+        <div className="mb-6 space-y-3">
+          {sortedAnnouncements.map((item) => (
+            <article
+              key={item.id}
+              className={`rounded-lg border bg-[#121418] p-4 ${
+                item.pinned
+                  ? 'border-[#D4AF37]/40 border-l-2 border-l-[#D4AF37]'
+                  : 'border-[#242830]'
+              }`}
+            >
+              <div className="flex flex-wrap items-center justify-between gap-2">
+                <div className="flex items-center gap-2">
+                  <span className="rounded-sm border border-[#242830] bg-[#16191F] px-1.5 py-0.5 font-[family-name:var(--font-mono)] text-[10px] uppercase text-[#D4AF37]">
+                    {item.tag}
+                  </span>
+                  <h2 className="font-[family-name:var(--font-heading)] text-base text-[#EAE6DC]">
+                    {item.title}
+                  </h2>
+                  {item.pinned && (
+                    <Pin className="h-3.5 w-3.5 text-[#D4AF37]" aria-label="Pinned" />
+                  )}
+                </div>
+                <span className="font-[family-name:var(--font-mono)] text-[11px] tabular-nums text-[#85837B]">
+                  {item.timestamp}
+                </span>
+              </div>
+              {item.body && (
+                <p className="mt-2 max-w-prose text-[16px] text-[#A09D94]">{item.body}</p>
+              )}
+            </article>
+          ))}
+        </div>
+      )}
+
       {/* Terminal Container */}
+      {showSolveFeed && (
       <div className="overflow-hidden rounded-lg border border-[#242830] bg-[#121418]">
         {/* Terminal Bar */}
         <div className="flex items-center justify-between border-b border-[#242830] bg-[#16191F] px-4 py-2.5 font-[family-name:var(--font-mono)] text-[11px] text-[#85837B]">
@@ -131,6 +179,7 @@ export function AnnouncementsView({ beacons }: AnnouncementsViewProps) {
           )}
         </div>
       </div>
+      )}
     </section>
   );
 }
