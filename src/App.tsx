@@ -18,7 +18,7 @@ import { AdminAnnouncementsPage } from './components/admin/AdminAnnouncementsPag
 import { AdminSettingsPage } from './components/admin/AdminSettingsPage';
 import { useCtfState } from './hooks/useCtfState';
 import type { AdminTab, Challenge, ToastMessage, ViewTab } from './types/ctf';
-import { isAdminAuthenticated, setAdminAuthenticated } from './utils/adminAuth';
+import { checkAdminSession, logoutAdmin } from './utils/adminAuth';
 import { printConsoleArgClue } from './utils/ctfUtils';
 
 type AppRoute =
@@ -65,7 +65,8 @@ export function App() {
   const [activeChallengeId, setActiveChallengeId] = useState<string | null>(null);
   const [previewChallenge, setPreviewChallenge] = useState<Challenge | null>(null);
   const [toasts, setToasts] = useState<ToastMessage[]>([]);
-  const [isAdminAuthed, setIsAdminAuthed] = useState<boolean>(() => isAdminAuthenticated());
+  const [isAdminAuthed, setIsAdminAuthed] = useState(false);
+  const [authChecked, setAuthChecked] = useState(false);
   const [loginModalOpen, setLoginModalOpen] = useState(false);
 
   const {
@@ -100,6 +101,10 @@ export function App() {
 
   useEffect(() => {
     printConsoleArgClue();
+    void checkAdminSession().then((authed) => {
+      setIsAdminAuthed(authed);
+      setAuthChecked(true);
+    });
   }, []);
 
   useEffect(() => {
@@ -163,20 +168,25 @@ export function App() {
   }, [notify, unlockSecretWestGate]);
 
   const handleAdminLoginSuccess = useCallback(() => {
-    setAdminAuthenticated(true);
     setIsAdminAuthed(true);
+    setAuthChecked(true);
     setLoginModalOpen(false);
     navigateToAdmin('overview');
   }, [navigateToAdmin]);
 
   const handleAdminSignOut = useCallback(() => {
-    setAdminAuthenticated(false);
-    setIsAdminAuthed(false);
-    navigateToPlayer('problems');
+    void logoutAdmin().then(() => {
+      setIsAdminAuthed(false);
+      navigateToPlayer('problems');
+    });
   }, [navigateToPlayer]);
 
-  // Admin routes stay accessible even when the public portal is offline (gated by login)
+  // Admin routes stay accessible even when the public portal is offline (gated by server cookie)
   if (route.mode === 'admin') {
+    if (!authChecked) {
+      return <div className="min-h-screen bg-[#0B0C0E]" />;
+    }
+
     if (!isAdminAuthed) {
       return (
         <AdminLoginModal

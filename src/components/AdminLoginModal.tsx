@@ -1,6 +1,6 @@
 import { useEffect, useRef, useState } from 'react';
 import { Eye, EyeOff, X } from 'lucide-react';
-import { verifyAdminCredentials } from '../utils/adminAuth';
+import { loginAdmin } from '../utils/adminAuth';
 
 interface AdminLoginModalProps {
   onSuccess: () => void;
@@ -16,6 +16,7 @@ export function AdminLoginModal({
   const [username, setUsername] = useState('');
   const [password, setPassword] = useState('');
   const [showPassword, setShowPassword] = useState(false);
+  const [submitting, setSubmitting] = useState(false);
   const [error, setError] = useState<string | null>(null);
   const usernameRef = useRef<HTMLInputElement>(null);
 
@@ -29,13 +30,20 @@ export function AdminLoginModal({
     return () => window.removeEventListener('keydown', onKeyDown);
   }, [onClose]);
 
-  const handleSubmit = (e: React.FormEvent) => {
+  const handleSubmit = async (e: React.FormEvent) => {
     e.preventDefault();
-    if (!verifyAdminCredentials(username, password)) {
-      setError('Invalid credentials.');
+    if (submitting) return;
+    setSubmitting(true);
+    setError(null);
+
+    const result = await loginAdmin(username, password);
+    setSubmitting(false);
+
+    if (!result.ok) {
+      setError(result.error ?? 'Invalid credentials.');
       return;
     }
-    setError(null);
+
     onSuccess();
   };
 
@@ -131,9 +139,10 @@ export function AdminLoginModal({
 
         <button
           type="submit"
-          className="w-full cursor-pointer rounded-md border border-[#D4AF37]/60 bg-[#D4AF37]/15 py-2 font-[family-name:var(--font-mono)] text-xs font-semibold tracking-[0.12em] uppercase text-[#D4AF37] hover:bg-[#D4AF37]/25 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#D4AF37]"
+          disabled={submitting}
+          className="w-full cursor-pointer rounded-md border border-[#D4AF37]/60 bg-[#D4AF37]/15 py-2 font-[family-name:var(--font-mono)] text-xs font-semibold tracking-[0.12em] uppercase text-[#D4AF37] hover:bg-[#D4AF37]/25 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#D4AF37] disabled:cursor-not-allowed disabled:opacity-60"
         >
-          Sign In
+          {submitting ? 'Signing in...' : 'Sign In'}
         </button>
       </form>
     </div>

@@ -1,28 +1,53 @@
-const ADMIN_SESSION_KEY = 'rivendell_admin_auth_v1';
-
-const ADMIN_USERNAME = 'sauron';
-const ADMIN_PASSWORD = 'b@denP0w3llS0ciety';
-
-export function verifyAdminCredentials(username: string, password: string): boolean {
-  return username.trim().toLowerCase() === ADMIN_USERNAME && password === ADMIN_PASSWORD;
+export interface AdminLoginResult {
+  ok: boolean;
+  error?: string;
 }
 
-export function isAdminAuthenticated(): boolean {
+export async function loginAdmin(
+  username: string,
+  password: string
+): Promise<AdminLoginResult> {
   try {
-    return window.sessionStorage.getItem(ADMIN_SESSION_KEY) === 'true';
+    const res = await fetch('/api/admin-login', {
+      method: 'POST',
+      headers: { 'Content-Type': 'application/json' },
+      credentials: 'same-origin',
+      body: JSON.stringify({ username, password }),
+    });
+
+    const data = (await res.json().catch(() => ({}))) as { error?: string };
+
+    if (!res.ok) {
+      return { ok: false, error: data.error || 'Invalid credentials.' };
+    }
+
+    return { ok: true };
+  } catch {
+    return { ok: false, error: 'Unable to reach auth server.' };
+  }
+}
+
+export async function checkAdminSession(): Promise<boolean> {
+  try {
+    const res = await fetch('/api/admin-session', {
+      method: 'GET',
+      credentials: 'same-origin',
+    });
+    if (!res.ok) return false;
+    const data = (await res.json().catch(() => ({}))) as { authenticated?: boolean };
+    return Boolean(data.authenticated);
   } catch {
     return false;
   }
 }
 
-export function setAdminAuthenticated(authenticated: boolean): void {
+export async function logoutAdmin(): Promise<void> {
   try {
-    if (authenticated) {
-      window.sessionStorage.setItem(ADMIN_SESSION_KEY, 'true');
-    } else {
-      window.sessionStorage.removeItem(ADMIN_SESSION_KEY);
-    }
+    await fetch('/api/admin-session', {
+      method: 'DELETE',
+      credentials: 'same-origin',
+    });
   } catch {
-    // Ignore storage errors
+    // Ignore network errors on sign out
   }
 }
