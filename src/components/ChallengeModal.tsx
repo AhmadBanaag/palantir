@@ -146,7 +146,7 @@ export function ChallengeModal({
 
   return (
     <div
-      className="modal-backdrop fixed inset-0 z-50 flex items-center justify-center bg-[#050608]/80 p-4 backdrop-blur-[2px]"
+      className="fixed inset-0 z-50 flex items-center justify-center bg-[#050608]/80 p-4"
       onMouseDown={(e) => {
         if (e.target === e.currentTarget) onClose();
       }}
@@ -200,7 +200,7 @@ export function ChallengeModal({
               type="button"
               onClick={onClose}
               aria-label="Close challenge modal"
-              className="cursor-pointer rounded-md border border-[#242830] bg-[#121418] p-1.5 text-[#85837B] transition-colors duration-150 hover:border-[#3A404D] hover:text-[#EAE6DC] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#D4AF37]"
+              className="cursor-pointer rounded-md border border-[#242830] bg-[#121418] p-1.5 text-[#85837B] hover:border-[#3A404D] hover:text-[#EAE6DC] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#D4AF37]"
             >
               <X className="h-4 w-4" aria-hidden="true" />
             </button>
@@ -227,7 +227,7 @@ export function ChallengeModal({
                 <button
                   type="button"
                   onClick={handleCopyArtifact}
-                  className="inline-flex cursor-pointer items-center gap-1.5 rounded-md border border-[#242830] bg-[#121418] px-2.5 py-1 font-[family-name:var(--font-mono)] text-[11px] text-[#85837B] transition-colors duration-150 hover:border-[#D4AF37]/40 hover:text-[#EAE6DC] active:scale-[0.98]"
+                  className="inline-flex cursor-pointer items-center gap-1.5 rounded-md border border-[#242830] bg-[#121418] px-2.5 py-1 font-[family-name:var(--font-mono)] text-[11px] text-[#85837B] hover:border-[#D4AF37]/40 hover:text-[#EAE6DC]"
                 >
                   {copied ? (
                     <>
@@ -244,7 +244,7 @@ export function ChallengeModal({
                 <button
                   type="button"
                   onClick={handleDownloadArtifact}
-                  className="inline-flex cursor-pointer items-center gap-1.5 rounded-md border border-[#242830] bg-[#121418] px-2.5 py-1 font-[family-name:var(--font-mono)] text-[11px] text-[#85837B] transition-colors duration-150 hover:border-[#D4AF37]/40 hover:text-[#EAE6DC] active:scale-[0.98]"
+                  className="inline-flex cursor-pointer items-center gap-1.5 rounded-md border border-[#242830] bg-[#121418] px-2.5 py-1 font-[family-name:var(--font-mono)] text-[11px] text-[#85837B] hover:border-[#D4AF37]/40 hover:text-[#EAE6DC]"
                 >
                   <Download className="h-3 w-3" aria-hidden="true" />
                   Save
@@ -263,13 +263,13 @@ export function ChallengeModal({
                 type="button"
                 onClick={() => setHintsOpen((o) => !o)}
                 aria-expanded={hintsOpen}
-                className="flex w-full cursor-pointer items-center justify-between px-4 py-3 text-left transition-colors duration-150 hover:bg-[#16191F]"
+                className="flex w-full cursor-pointer items-center justify-between px-4 py-3 text-left hover:bg-[#16191F]"
               >
                 <span className="font-[family-name:var(--font-heading)] text-xs tracking-[0.1em] uppercase text-[#EAE6DC]">
                   Hints ({challenge.hints.length})
                 </span>
                 <ChevronDown
-                  className={`h-4 w-4 text-[#85837B] transition-transform duration-150 ${
+                  className={`h-4 w-4 text-[#85837B] ${
                     hintsOpen ? 'rotate-180' : ''
                   }`}
                   aria-hidden="true"
@@ -303,7 +303,7 @@ export function ChallengeModal({
                             <button
                               type="button"
                               onClick={() => onUnlockHint(hint.id)}
-                              className="inline-flex cursor-pointer items-center gap-1.5 rounded-md border border-[#D4AF37]/40 bg-[#D4AF37]/10 px-2.5 py-1 font-[family-name:var(--font-mono)] text-[11px] text-[#D4AF37] transition-colors duration-150 hover:bg-[#D4AF37]/20 active:scale-[0.98]"
+                              className="inline-flex cursor-pointer items-center gap-1.5 rounded-md border border-[#D4AF37]/40 bg-[#D4AF37]/10 px-2.5 py-1 font-[family-name:var(--font-mono)] text-[11px] text-[#D4AF37] hover:bg-[#D4AF37]/20"
                             >
                               <Eye className="h-3 w-3" aria-hidden="true" />
                               Reveal (−{hint.cost})
@@ -345,12 +345,12 @@ export function ChallengeModal({
                   placeholder={isSolved ? challenge.flag : 'RIVENDELL{...}'}
                   autoComplete="off"
                   spellCheck={false}
-                  className="w-full rounded-md border border-[#242830] bg-[#0B0C0E] py-2.5 pr-3.5 pl-9 font-[family-name:var(--font-mono)] text-sm text-[#EAE6DC] placeholder:text-[#85837B]/60 transition-colors duration-150 focus:border-[#D4AF37]/70 focus:outline-none"
+                  className="w-full rounded-md border border-[#242830] bg-[#0B0C0E] py-2.5 pr-3.5 pl-9 font-[family-name:var(--font-mono)] text-sm text-[#EAE6DC] placeholder:text-[#85837B]/60 focus:border-[#D4AF37]/70 focus:outline-none"
                 />
               </div>
               <button
                 type="submit"
-                className="cursor-pointer rounded-md border border-[#D4AF37]/60 bg-[#D4AF37]/15 px-5 py-2.5 font-[family-name:var(--font-heading)] text-xs font-semibold tracking-[0.12em] uppercase text-[#D4AF37] transition-colors duration-150 hover:bg-[#D4AF37]/25 active:scale-[0.98] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#D4AF37]"
+                className="cursor-pointer rounded-md border border-[#D4AF37]/60 bg-[#D4AF37]/15 px-5 py-2.5 font-[family-name:var(--font-heading)] text-xs font-semibold tracking-[0.12em] uppercase text-[#D4AF37] hover:bg-[#D4AF37]/25 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#D4AF37]"
               >
                 Submit Flag
               </button>

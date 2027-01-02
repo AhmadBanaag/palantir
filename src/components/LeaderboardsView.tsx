@@ -248,7 +248,7 @@ export function LeaderboardsView({ fellowships }: LeaderboardsViewProps) {
               return (
                 <tr
                   key={f.id}
-                  className={`transition-colors duration-150 ${
+                  className={`${
                     f.isCurrentPlayer
                       ? 'bg-[#D4AF37]/[0.07] text-[#EAE6DC]'
                       : 'hover:bg-[#16191F]/70'

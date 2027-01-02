@@ -30,7 +30,7 @@ export function NotFoundView({ onReturnProblems }: NotFoundViewProps) {
       <button
         type="button"
         onClick={onReturnProblems}
-        className="inline-flex cursor-pointer items-center gap-2 rounded-md border border-[#242830] bg-[#121418] px-4 py-2 font-[family-name:var(--font-heading)] text-xs tracking-[0.12em] uppercase text-[#EAE6DC] transition-colors duration-150 hover:border-[#D4AF37]/50 hover:text-[#D4AF37] active:scale-[0.98]"
+        className="inline-flex cursor-pointer items-center gap-2 rounded-md border border-[#242830] bg-[#121418] px-4 py-2 font-[family-name:var(--font-heading)] text-xs tracking-[0.12em] uppercase text-[#EAE6DC] hover:border-[#D4AF37]/50 hover:text-[#D4AF37]"
       >
         <ArrowLeft className="h-3.5 w-3.5" aria-hidden="true" />
         Return to Problems

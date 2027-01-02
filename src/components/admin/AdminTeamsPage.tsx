@@ -281,7 +281,7 @@ export function AdminTeamsPage({
                       type="button"
                       onClick={() => setHistoryTeamId(isFiltered ? 'all' : t.id)}
                       title="Filter history to this team"
-                      className={`cursor-pointer font-[family-name:var(--font-heading)] text-sm transition-colors duration-150 ${
+                      className={`cursor-pointer font-[family-name:var(--font-heading)] text-sm ${
                         isFiltered ? 'text-[#D4AF37]' : 'text-[#EAE6DC] hover:text-[#D4AF37]'
                       }`}
                     >

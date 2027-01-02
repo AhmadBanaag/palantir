@@ -60,7 +60,7 @@ export function AnnouncementsView({
                 role="tab"
                 aria-selected={active}
                 onClick={() => setFilter(tab.id)}
-                className={`cursor-pointer rounded-md border px-3 py-1.5 font-[family-name:var(--font-mono)] text-[11px] tracking-wider uppercase transition-colors duration-150 ${
+                className={`cursor-pointer rounded-md border px-3 py-1.5 font-[family-name:var(--font-mono)] text-[11px] tracking-wider uppercase ${
                   active
                     ? 'border-[#D4AF37]/60 bg-[#D4AF37]/10 text-[#D4AF37]'
                     : 'border-[#242830] bg-[#121418] text-[#85837B] hover:text-[#EAE6DC]'

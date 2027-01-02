@@ -108,7 +108,7 @@ export function ProfileView({ onResetProgress }: ProfileViewProps) {
               <button
                 type="button"
                 onClick={() => setConfirmingReset(true)}
-                className="inline-flex cursor-pointer items-center gap-1.5 rounded-md border border-[#242830] bg-[#16191F] px-2.5 py-1.5 font-[family-name:var(--font-mono)] text-[11px] text-[#85837B] transition-colors duration-150 hover:border-[#C44536]/50 hover:text-[#E07A6D]"
+                className="inline-flex cursor-pointer items-center gap-1.5 rounded-md border border-[#242830] bg-[#16191F] px-2.5 py-1.5 font-[family-name:var(--font-mono)] text-[11px] text-[#85837B] hover:border-[#C44536]/50 hover:text-[#E07A6D]"
               >
                 <RotateCcw className="h-3 w-3" aria-hidden="true" />
                 Reset Progress
@@ -121,7 +121,7 @@ export function ProfileView({ onResetProgress }: ProfileViewProps) {
                     onResetProgress();
                     setConfirmingReset(false);
                   }}
-                  className="cursor-pointer rounded-md border border-[#C44536]/60 bg-[#C44536]/15 px-2.5 py-1 font-[family-name:var(--font-mono)] text-[11px] text-[#E58A7E] transition-colors duration-150 hover:bg-[#C44536]/25"
+                  className="cursor-pointer rounded-md border border-[#C44536]/60 bg-[#C44536]/15 px-2.5 py-1 font-[family-name:var(--font-mono)] text-[11px] text-[#E58A7E] hover:bg-[#C44536]/25"
                 >
                   Confirm Reset
                 </button>

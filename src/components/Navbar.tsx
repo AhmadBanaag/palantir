@@ -39,7 +39,7 @@ export function Navbar({ activeTab, onSelectTab }: NavbarProps) {
                 type="button"
                 onClick={() => onSelectTab(tab.id)}
                 aria-current={isActive ? 'page' : undefined}
-                className={`relative cursor-pointer rounded-md px-3.5 py-2 font-[family-name:var(--font-heading)] text-[13px] tracking-[0.12em] uppercase transition-colors duration-150 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#D4AF37] ${isActive
+                className={`relative cursor-pointer rounded-md px-3.5 py-2 font-[family-name:var(--font-heading)] text-[13px] tracking-[0.12em] uppercase focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#D4AF37] ${isActive
                     ? 'text-[#D4AF37]'
                     : 'text-[#85837B] hover:text-[#EAE6DC]'
                   }`}
@@ -70,7 +70,7 @@ export function Navbar({ activeTab, onSelectTab }: NavbarProps) {
               type="button"
               onClick={() => onSelectTab(tab.id)}
               aria-current={isActive ? 'page' : undefined}
-              className={`flex-1 cursor-pointer rounded-md py-2 text-center font-[family-name:var(--font-heading)] text-[11px] tracking-[0.1em] uppercase transition-colors duration-150 ${isActive ? 'bg-[#121418] text-[#D4AF37]' : 'text-[#85837B]'
+              className={`flex-1 cursor-pointer rounded-md py-2 text-center font-[family-name:var(--font-heading)] text-[11px] tracking-[0.1em] uppercase ${isActive ? 'bg-[#121418] text-[#D4AF37]' : 'text-[#85837B]'
                 }`}
             >
               {tab.label}

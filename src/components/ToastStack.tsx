@@ -25,7 +25,7 @@ export function ToastStack({ toasts, onDismiss }: ToastStackProps) {
         return (
           <div
             key={toast.id}
-            className={`modal-panel pointer-events-auto flex items-start justify-between gap-3 rounded-lg border ${borderClass} bg-[#16191F] px-4 py-3 shadow-[0_12px_36px_rgba(0,0,0,0.75)]`}
+            className={`pointer-events-auto flex items-start justify-between gap-3 rounded-lg border ${borderClass} bg-[#16191F] px-4 py-3 shadow-[0_12px_36px_rgba(0,0,0,0.75)]`}
           >
             <div className="flex items-start gap-2.5">
               {toast.tone === 'gold' && (

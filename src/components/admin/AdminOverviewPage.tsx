@@ -57,7 +57,7 @@ export function AdminOverviewPage({
           <button
             type="button"
             onClick={() => onUpdateSettings({ siteUnavailable: !settings.siteUnavailable })}
-            className={`inline-flex cursor-pointer items-center gap-2 rounded-md border px-3 py-1.5 font-[family-name:var(--font-mono)] text-xs tracking-wider uppercase transition-colors duration-150 ${
+            className={`inline-flex cursor-pointer items-center gap-2 rounded-md border px-3 py-1.5 font-[family-name:var(--font-mono)] text-xs tracking-wider uppercase ${
               settings.siteUnavailable
                 ? 'border-[#C44536]/50 bg-[#C44536]/15 text-[#E07A6D] hover:bg-[#C44536]/25'
                 : 'border-[#242830] bg-[#121418] text-[#EAE6DC] hover:border-[#D4AF37]/40'
@@ -70,7 +70,7 @@ export function AdminOverviewPage({
           <button
             type="button"
             onClick={() => onUpdateSettings({ leaderboardFrozen: !settings.leaderboardFrozen })}
-            className={`inline-flex cursor-pointer items-center gap-2 rounded-md border px-3 py-1.5 font-[family-name:var(--font-mono)] text-xs tracking-wider uppercase transition-colors duration-150 ${
+            className={`inline-flex cursor-pointer items-center gap-2 rounded-md border px-3 py-1.5 font-[family-name:var(--font-mono)] text-xs tracking-wider uppercase ${
               settings.leaderboardFrozen
                 ? 'border-[#D4AF37]/50 bg-[#D4AF37]/15 text-[#D4AF37]'
                 : 'border-[#242830] bg-[#121418] text-[#85837B] hover:border-[#3A404D] hover:text-[#EAE6DC]'
@@ -87,7 +87,7 @@ export function AdminOverviewPage({
         <button
           type="button"
           onClick={() => onNavigate('problems')}
-          className="cursor-pointer rounded-lg border border-[#242830] bg-[#121418] p-4 text-left transition-colors duration-150 hover:border-[#D4AF37]/40"
+          className="cursor-pointer rounded-lg border border-[#242830] bg-[#121418] p-4 text-left hover:border-[#D4AF37]/40"
         >
           <p className="font-[family-name:var(--font-mono)] text-[11px] tracking-wider uppercase text-[#85837B]">
             Problems
@@ -103,7 +103,7 @@ export function AdminOverviewPage({
         <button
           type="button"
           onClick={() => onNavigate('teams')}
-          className="cursor-pointer rounded-lg border border-[#242830] bg-[#121418] p-4 text-left transition-colors duration-150 hover:border-[#D4AF37]/40"
+          className="cursor-pointer rounded-lg border border-[#242830] bg-[#121418] p-4 text-left hover:border-[#D4AF37]/40"
         >
           <p className="font-[family-name:var(--font-mono)] text-[11px] tracking-wider uppercase text-[#85837B]">
             Active Teams
@@ -119,7 +119,7 @@ export function AdminOverviewPage({
         <button
           type="button"
           onClick={() => onNavigate('submissions')}
-          className="cursor-pointer rounded-lg border border-[#242830] bg-[#121418] p-4 text-left transition-colors duration-150 hover:border-[#D4AF37]/40"
+          className="cursor-pointer rounded-lg border border-[#242830] bg-[#121418] p-4 text-left hover:border-[#D4AF37]/40"
         >
           <p className="font-[family-name:var(--font-mono)] text-[11px] tracking-wider uppercase text-[#85837B]">
             Total Solves

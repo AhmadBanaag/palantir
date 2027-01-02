@@ -82,7 +82,7 @@ export function AdminLayout({
                 type="button"
                 onClick={() => onSelectTab(item.id)}
                 aria-current={active ? 'page' : undefined}
-                className={`flex w-full cursor-pointer items-center gap-3 rounded-md px-3 py-2 text-left font-[family-name:var(--font-mono)] text-xs tracking-wider uppercase transition-colors duration-150 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#D4AF37] ${active
+                className={`flex w-full cursor-pointer items-center gap-3 rounded-md px-3 py-2 text-left font-[family-name:var(--font-mono)] text-xs tracking-wider uppercase focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#D4AF37] ${active
                   ? 'border border-[#D4AF37]/35 bg-[#D4AF37]/10 text-[#D4AF37]'
                   : 'border border-transparent text-[#85837B] hover:bg-[#16191F] hover:text-[#EAE6DC]'
                   }`}
@@ -108,7 +108,7 @@ export function AdminLayout({
           <button
             type="button"
             onClick={onExitAdmin}
-            className="flex w-full cursor-pointer items-center justify-center gap-2 rounded-md border border-[#242830] bg-[#121418] px-3 py-2 font-[family-name:var(--font-mono)] text-[11px] tracking-wider uppercase text-[#85837B] transition-colors duration-150 hover:border-[#D4AF37]/40 hover:text-[#EAE6DC]"
+            className="flex w-full cursor-pointer items-center justify-center gap-2 rounded-md border border-[#242830] bg-[#121418] px-3 py-2 font-[family-name:var(--font-mono)] text-[11px] tracking-wider uppercase text-[#85837B] hover:border-[#D4AF37]/40 hover:text-[#EAE6DC]"
           >
             <ExternalLink className="h-3.5 w-3.5" aria-hidden="true" />
             Player View
@@ -160,7 +160,7 @@ export function AdminLayout({
                   type="button"
                   onClick={() => onSelectTab(item.id)}
                   aria-current={active ? 'page' : undefined}
-                  className={`shrink-0 cursor-pointer rounded-md px-3 py-1.5 font-[family-name:var(--font-mono)] text-[11px] tracking-wider uppercase transition-colors duration-150 ${active ? 'bg-[#D4AF37]/12 text-[#D4AF37]' : 'text-[#85837B]'
+                  className={`shrink-0 cursor-pointer rounded-md px-3 py-1.5 font-[family-name:var(--font-mono)] text-[11px] tracking-wider uppercase ${active ? 'bg-[#D4AF37]/12 text-[#D4AF37]' : 'text-[#85837B]'
                     }`}
                 >
                   {item.label}

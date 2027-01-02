@@ -78,7 +78,7 @@ export function ProblemsView({
             aria-label="Overall challenge completion"
           >
             <div
-              className="h-full rounded-full bg-[#D4AF37] transition-[width] duration-300 ease-[var(--ease-out)]"
+              className="h-full rounded-full bg-[#D4AF37]"
               style={{ width: `${progressPct}%` }}
             />
           </div>
@@ -96,7 +96,7 @@ export function ProblemsView({
           role="tab"
           aria-selected={selectedRegion === 'All'}
           onClick={() => setSelectedRegion('All')}
-          className={`cursor-pointer rounded-md border px-3 py-1.5 font-[family-name:var(--font-heading)] text-xs tracking-[0.08em] transition-colors duration-150 active:scale-[0.98] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#D4AF37] ${selectedRegion === 'All'
+          className={`cursor-pointer rounded-md border px-3 py-1.5 font-[family-name:var(--font-heading)] text-xs tracking-[0.08em] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#D4AF37] ${selectedRegion === 'All'
             ? 'border-[#D4AF37]/60 bg-[#D4AF37]/10 text-[#D4AF37]'
             : 'border-[#242830] bg-[#121418] text-[#85837B] hover:border-[#3A404D] hover:text-[#EAE6DC]'
             }`}
@@ -116,7 +116,7 @@ export function ProblemsView({
               role="tab"
               aria-selected={active}
               onClick={() => setSelectedRegion(region.name)}
-              className={`cursor-pointer rounded-md border px-3 py-1.5 text-left transition-colors duration-150 active:scale-[0.98] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#D4AF37] ${active
+              className={`cursor-pointer rounded-md border px-3 py-1.5 text-left focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#D4AF37] ${active
                 ? 'border-[#D4AF37]/60 bg-[#D4AF37]/10 text-[#D4AF37]'
                 : 'border-[#242830] bg-[#121418] text-[#85837B] hover:border-[#3A404D] hover:text-[#EAE6DC]'
                 }`}
@@ -215,7 +215,7 @@ export function ProblemsView({
                   </div>
 
                   {/* Challenge Title */}
-                  <h2 className="mb-1.5 font-[family-name:var(--font-heading)] text-[17px] font-semibold tracking-[0.03em] text-[#EAE6DC] transition-colors duration-150 group-hover:text-[#F5F2EA]">
+                  <h2 className="mb-1.5 font-[family-name:var(--font-heading)] text-[17px] font-semibold tracking-[0.03em] text-[#EAE6DC] group-hover:text-[#F5F2EA]">
                     {challenge.title}
                   </h2>
 

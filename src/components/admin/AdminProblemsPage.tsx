@@ -117,7 +117,7 @@ export function AdminProblemsPage({
         <button
           type="button"
           onClick={() => setEditing(createEmptyChallenge(flagPrefix))}
-          className="inline-flex cursor-pointer items-center gap-2 rounded-md border border-[#D4AF37]/60 bg-[#D4AF37]/15 px-3.5 py-2 font-[family-name:var(--font-mono)] text-xs tracking-wider uppercase text-[#D4AF37] transition-colors duration-150 hover:bg-[#D4AF37]/25"
+          className="inline-flex cursor-pointer items-center gap-2 rounded-md border border-[#D4AF37]/60 bg-[#D4AF37]/15 px-3.5 py-2 font-[family-name:var(--font-mono)] text-xs tracking-wider uppercase text-[#D4AF37] hover:bg-[#D4AF37]/25"
         >
           <Plus className="h-3.5 w-3.5" aria-hidden="true" />
           New Problem
