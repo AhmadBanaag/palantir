@@ -82,11 +82,10 @@ export function AdminLayout({
                 type="button"
                 onClick={() => onSelectTab(item.id)}
                 aria-current={active ? 'page' : undefined}
-                className={`flex w-full cursor-pointer items-center gap-3 rounded-md px-3 py-2 text-left font-[family-name:var(--font-mono)] text-xs tracking-wider uppercase transition-colors duration-150 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#D4AF37] ${
-                  active
-                    ? 'border border-[#D4AF37]/35 bg-[#D4AF37]/10 text-[#D4AF37]'
-                    : 'border border-transparent text-[#85837B] hover:bg-[#16191F] hover:text-[#EAE6DC]'
-                }`}
+                className={`flex w-full cursor-pointer items-center gap-3 rounded-md px-3 py-2 text-left font-[family-name:var(--font-mono)] text-xs tracking-wider uppercase transition-colors duration-150 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#D4AF37] ${active
+                  ? 'border border-[#D4AF37]/35 bg-[#D4AF37]/10 text-[#D4AF37]'
+                  : 'border border-transparent text-[#85837B] hover:bg-[#16191F] hover:text-[#EAE6DC]'
+                  }`}
               >
                 <Icon className="h-4 w-4 shrink-0" aria-hidden="true" />
                 <span>{item.label}</span>
@@ -99,9 +98,9 @@ export function AdminLayout({
           <div
             className={`flex items-center justify-between rounded-md border px-3 py-1.5 font-[family-name:var(--font-mono)] text-[11px] tracking-wider uppercase ${statusTone}`}
           >
-            <span>Portal</span>
+            <span>Rivendell</span>
             <span className="inline-flex items-center gap-1.5">
-              <span className={`h-1.5 w-1.5 rounded-full ${dotColor}`} aria-hidden="true" />
+              <span className={`h-1.5 w-1.5 rounded-full`} aria-hidden="true" />
               {statusLabel}
             </span>
           </div>
@@ -161,9 +160,8 @@ export function AdminLayout({
                   type="button"
                   onClick={() => onSelectTab(item.id)}
                   aria-current={active ? 'page' : undefined}
-                  className={`shrink-0 cursor-pointer rounded-md px-3 py-1.5 font-[family-name:var(--font-mono)] text-[11px] tracking-wider uppercase transition-colors duration-150 ${
-                    active ? 'bg-[#D4AF37]/12 text-[#D4AF37]' : 'text-[#85837B]'
-                  }`}
+                  className={`shrink-0 cursor-pointer rounded-md px-3 py-1.5 font-[family-name:var(--font-mono)] text-[11px] tracking-wider uppercase transition-colors duration-150 ${active ? 'bg-[#D4AF37]/12 text-[#D4AF37]' : 'text-[#85837B]'
+                    }`}
                 >
                   {item.label}
                 </button>
