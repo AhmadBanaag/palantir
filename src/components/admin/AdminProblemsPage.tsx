@@ -1,13 +1,6 @@
 import { useMemo, useState } from 'react';
 import { Eye, Pencil, Plus, Trash2, X } from 'lucide-react';
-import { REGIONS } from '../../data/problems';
-import type {
-  Challenge,
-  ChallengeHint,
-  Difficulty,
-  ProblemStatus,
-  Region,
-} from '../../types/ctf';
+import type { Challenge, ChallengeHint, ProblemStatus } from '../../types/ctf';
 
 interface AdminProblemsPageProps {
   challenges: Challenge[];
@@ -18,7 +11,6 @@ interface AdminProblemsPageProps {
   onPreviewChallenge: (challenge: Challenge) => void;
 }
 
-const DIFFICULTIES: Difficulty[] = ['Easy', 'Medium', 'Hard', 'Insane'];
 const STATUSES: ProblemStatus[] = ['published', 'draft', 'archived'];
 
 const STATUS_BADGE: Record<ProblemStatus, string> = {
@@ -31,9 +23,6 @@ function createEmptyChallenge(flagPrefix: string): Challenge {
   return {
     id: `prob-${Date.now()}`,
     title: '',
-    region: 'Warmup',
-    category: 'OSINT / Basics',
-    difficulty: 'Easy',
     points: 100,
     baseSolves: 0,
     brief: '',
@@ -54,27 +43,23 @@ export function AdminProblemsPage({
   onSetStatus,
   onPreviewChallenge,
 }: AdminProblemsPageProps) {
-  const [categoryFilter, setCategoryFilter] = useState<'All' | Region>('All');
   const [statusFilter, setStatusFilter] = useState<'all' | ProblemStatus>('all');
   const [editing, setEditing] = useState<Challenge | null>(null);
 
   const filtered = useMemo(() => {
     return challenges.filter((c) => {
-      if (categoryFilter !== 'All' && c.region !== categoryFilter) return false;
       const st = c.status ?? 'published';
       if (statusFilter !== 'all' && st !== statusFilter) return false;
       return true;
     });
-  }, [challenges, categoryFilter, statusFilter]);
+  }, [challenges, statusFilter]);
 
   const handleSave = (e: React.FormEvent) => {
     e.preventDefault();
     if (!editing || !editing.title.trim()) return;
-    const regionMeta = REGIONS.find((r) => r.name === editing.region);
     onSaveChallenge({
       ...editing,
       title: editing.title.trim(),
-      category: regionMeta?.subtitle ?? editing.region,
       flag: editing.flag.trim(),
     });
     setEditing(null);
@@ -127,20 +112,6 @@ export function AdminProblemsPage({
       {/* Compact Filters */}
       <div className="flex flex-wrap items-center gap-3">
         <select
-          aria-label="Filter by category"
-          value={categoryFilter}
-          onChange={(e) => setCategoryFilter(e.target.value as 'All' | Region)}
-          className="rounded-md border border-[#242830] bg-[#121418] px-3 py-1.5 font-[family-name:var(--font-mono)] text-xs text-[#EAE6DC] focus:border-[#D4AF37]/60 focus:outline-none"
-        >
-          <option value="All">All Categories</option>
-          {REGIONS.map((r) => (
-            <option key={r.name} value={r.name}>
-              {r.name}
-            </option>
-          ))}
-        </select>
-
-        <select
           aria-label="Filter by status"
           value={statusFilter}
           onChange={(e) => setStatusFilter(e.target.value as 'all' | ProblemStatus)}
@@ -165,8 +136,6 @@ export function AdminProblemsPage({
           <thead>
             <tr className="border-b border-[#242830] bg-[#16191F] font-[family-name:var(--font-mono)] text-[11px] tracking-[0.12em] uppercase text-[#85837B]">
               <th className="px-4 py-3 font-medium">Title</th>
-              <th className="px-4 py-3 font-medium">Category</th>
-              <th className="px-4 py-3 font-medium">Difficulty</th>
               <th className="px-4 py-3 font-medium">Points</th>
               <th className="px-4 py-3 font-medium">Status</th>
               <th className="px-4 py-3 text-right font-medium">Actions</th>
@@ -176,7 +145,7 @@ export function AdminProblemsPage({
             {filtered.length === 0 ? (
               <tr>
                 <td
-                  colSpan={6}
+                  colSpan={4}
                   className="px-4 py-12 text-center font-[family-name:var(--font-mono)] text-xs text-[#85837B]"
                 >
                   No problems yet.
@@ -198,12 +167,6 @@ export function AdminProblemsPage({
                           </span>
                         )}
                       </div>
-                    </td>
-                    <td className="px-4 py-3 font-[family-name:var(--font-mono)] text-xs text-[#A09D94]">
-                      {c.region}
-                    </td>
-                    <td className="px-4 py-3 font-[family-name:var(--font-mono)] text-xs text-[#85837B]">
-                      {c.difficulty}
                     </td>
                     <td className="px-4 py-3 font-[family-name:var(--font-mono)] text-xs tabular-nums text-[#EAE6DC]">
                       {c.points}
@@ -302,44 +265,8 @@ export function AdminProblemsPage({
                 />
               </div>
 
-              {/* Category, Difficulty, Points */}
+              {/* Points, Status & Prerequisite */}
               <div className="grid grid-cols-3 gap-3">
-                <div>
-                  <label className="mb-1 block font-[family-name:var(--font-mono)] text-[11px] uppercase text-[#85837B]">
-                    Category
-                  </label>
-                  <select
-                    value={editing.region}
-                    onChange={(e) => setEditing({ ...editing, region: e.target.value as Region })}
-                    className="w-full rounded-md border border-[#242830] bg-[#0B0C0E] px-2.5 py-2 font-[family-name:var(--font-mono)] text-xs text-[#EAE6DC] focus:border-[#D4AF37]/60 focus:outline-none"
-                  >
-                    {REGIONS.map((r) => (
-                      <option key={r.name} value={r.name}>
-                        {r.name}
-                      </option>
-                    ))}
-                  </select>
-                </div>
-
-                <div>
-                  <label className="mb-1 block font-[family-name:var(--font-mono)] text-[11px] uppercase text-[#85837B]">
-                    Difficulty
-                  </label>
-                  <select
-                    value={editing.difficulty}
-                    onChange={(e) =>
-                      setEditing({ ...editing, difficulty: e.target.value as Difficulty })
-                    }
-                    className="w-full rounded-md border border-[#242830] bg-[#0B0C0E] px-2.5 py-2 font-[family-name:var(--font-mono)] text-xs text-[#EAE6DC] focus:border-[#D4AF37]/60 focus:outline-none"
-                  >
-                    {DIFFICULTIES.map((d) => (
-                      <option key={d} value={d}>
-                        {d}
-                      </option>
-                    ))}
-                  </select>
-                </div>
-
                 <div>
                   <label className="mb-1 block font-[family-name:var(--font-mono)] text-[11px] uppercase text-[#85837B]">
                     Points
@@ -355,10 +282,7 @@ export function AdminProblemsPage({
                     className="w-full rounded-md border border-[#242830] bg-[#0B0C0E] px-3 py-2 font-[family-name:var(--font-mono)] text-xs tabular-nums text-[#EAE6DC] focus:border-[#D4AF37]/60 focus:outline-none"
                   />
                 </div>
-              </div>
 
-              {/* Status & Prerequisite */}
-              <div className="grid grid-cols-2 gap-3">
                 <div>
                   <label className="mb-1 block font-[family-name:var(--font-mono)] text-[11px] uppercase text-[#85837B]">
                     Status

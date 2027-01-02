@@ -32,9 +32,8 @@ export function ProfileView({ onResetProgress }: ProfileViewProps) {
               About Rivendell
             </h2>
             <p className="mb-4 max-w-prose text-[17px] leading-relaxed text-[#EAE6DC]/90">
-              Rivendell is a Capture The Flag (CTF) platform featuring hands-on cybersecurity
-              challenges across multiple categories—including Warmup, Cryptography, Reverse
-              Engineering, Web Security, Steganography, and Forensics.
+              Rivendell is a CTF-inspired competition platform where players investigate clues and
+              submit their answers for an Alternate Reality Game (ARG).
             </p>
             <p className="max-w-prose text-[17px] leading-relaxed text-[#85837B]">
               Analyze the provided files or prompts, find the hidden flag, and submit it to earn
@@ -77,8 +76,8 @@ export function ProfileView({ onResetProgress }: ProfileViewProps) {
               <li className="flex gap-2.5">
                 <span className="mt-2 h-1.5 w-1.5 shrink-0 rounded-full bg-[#D4AF37]" aria-hidden="true" />
                 <span>
-                  Each challenge awards <strong className="font-normal text-[#EAE6DC]">Points</strong>{' '}
-                  scaled by difficulty (<span className="font-[family-name:var(--font-mono)] text-xs">Easy → Insane</span>).
+                  Each problem awards its listed <strong className="font-normal text-[#EAE6DC]">Points</strong>{' '}
+                  when solved.
                 </span>
               </li>
               <li className="flex gap-2.5">

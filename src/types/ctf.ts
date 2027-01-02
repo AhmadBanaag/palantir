@@ -1,13 +1,3 @@
-export type Region =
-  | 'Warmup'
-  | 'Crypto'
-  | 'Reverse'
-  | 'Web'
-  | 'Steganography'
-  | 'Forensics';
-
-export type Difficulty = 'Easy' | 'Medium' | 'Hard' | 'Insane';
-
 export type ViewTab = 'problems' | 'leaderboards' | 'announcements' | 'profile' | 'not-found';
 
 export type AdminTab =
@@ -47,9 +37,6 @@ export interface ChallengeArtifact {
 export interface Challenge {
   id: string;
   title: string;
-  region: Region;
-  category: string;
-  difficulty: Difficulty;
   points: number;
   baseSolves: number;
   brief: string;
@@ -82,7 +69,6 @@ export interface BeaconEvent {
   timestamp: string;
   fellowship: string;
   challengeTitle: string;
-  region: Region | 'Hidden';
   points: number;
   isFirstLight?: boolean;
   isPlayer?: boolean;

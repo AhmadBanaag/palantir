@@ -1,5 +1,4 @@
-import { Lock, Power, Snowflake } from 'lucide-react';
-import { REGIONS } from '../../data/problems';
+import { Power, Snowflake } from 'lucide-react';
 import type {
   AdminTab,
   Challenge,
@@ -35,15 +34,7 @@ export function AdminOverviewPage({
   const attemptSubs = submissions.filter((s) => s.status !== 'hint').length;
   const accuracy = attemptSubs > 0 ? Math.round((correctSubs / attemptSubs) * 100) : 0;
 
-  const categoryStats = REGIONS.map((r) => {
-    const count = challenges.filter((c) => c.region === r.name).length;
-    const solves = challenges
-      .filter((c) => c.region === r.name)
-      .reduce((sum, c) => sum + c.baseSolves, 0);
-    return { name: r.name, count, solves };
-  });
-
-  const recent = submissions.slice(0, 8);
+  const recent = submissions.slice(0, 10);
 
   return (
     <div className="space-y-6">
@@ -145,77 +136,53 @@ export function AdminOverviewPage({
         </div>
       </div>
 
-      {/* Two-column body: Recent Activity + Category Breakdown */}
-      <div className="grid grid-cols-1 gap-6 lg:grid-cols-3">
-        {/* Recent Submissions */}
-        <div className="overflow-hidden rounded-lg border border-[#242830] bg-[#121418] lg:col-span-2">
-          <div className="flex items-center justify-between border-b border-[#242830] bg-[#16191F] px-4 py-3">
-            <h2 className="font-[family-name:var(--font-heading)] text-xs tracking-[0.12em] uppercase text-[#EAE6DC]">
-              Recent Submissions
-            </h2>
-            <button
-              type="button"
-              onClick={() => onNavigate('submissions')}
-              className="cursor-pointer font-[family-name:var(--font-mono)] text-[11px] text-[#D4AF37] hover:underline"
-            >
-              View all
-            </button>
-          </div>
-
-          {recent.length === 0 ? (
-            <div className="px-4 py-10 text-center font-[family-name:var(--font-mono)] text-xs text-[#85837B]">
-              No submissions yet.
-            </div>
-          ) : (
-            <div className="divide-y divide-[#242830]/70 font-[family-name:var(--font-mono)] text-xs">
-              {recent.map((sub) => (
-                <div
-                  key={sub.id}
-                  className="flex flex-wrap items-center justify-between gap-2 px-4 py-2.5"
-                >
-                  <div className="flex items-center gap-2.5">
-                    <span className="tabular-nums text-[#85837B]">{sub.timestamp}</span>
-                    <span className="text-[#EAE6DC]">{sub.teamName}</span>
-                    <span className="text-[#85837B]">·</span>
-                    <span className="text-[#A09D94]">{sub.challengeTitle}</span>
-                  </div>
-                  <span
-                    className={`rounded-sm border px-1.5 py-0.5 text-[10px] uppercase ${
-                      sub.status === 'correct' || sub.status === 'override'
-                        ? 'border-[#D4AF37]/40 bg-[#D4AF37]/10 text-[#D4AF37]'
-                        : sub.status === 'incorrect'
-                          ? 'border-[#C44536]/40 bg-[#C44536]/10 text-[#E07A6D]'
-                          : 'border-[#242830] bg-[#16191F] text-[#85837B]'
-                    }`}
-                  >
-                    {sub.status}
-                  </span>
-                </div>
-              ))}
-            </div>
-          )}
+      {/* Recent Submissions */}
+      <div className="overflow-hidden rounded-lg border border-[#242830] bg-[#121418]">
+        <div className="flex items-center justify-between border-b border-[#242830] bg-[#16191F] px-4 py-3">
+          <h2 className="font-[family-name:var(--font-heading)] text-xs tracking-[0.12em] uppercase text-[#EAE6DC]">
+            Recent Submissions
+          </h2>
+          <button
+            type="button"
+            onClick={() => onNavigate('submissions')}
+            className="cursor-pointer font-[family-name:var(--font-mono)] text-[11px] text-[#D4AF37] hover:underline"
+          >
+            View all
+          </button>
         </div>
 
-        {/* Category Breakdown */}
-        <div className="overflow-hidden rounded-lg border border-[#242830] bg-[#121418]">
-          <div className="flex items-center justify-between border-b border-[#242830] bg-[#16191F] px-4 py-3">
-            <h2 className="font-[family-name:var(--font-heading)] text-xs tracking-[0.12em] uppercase text-[#EAE6DC]">
-              Categories
-            </h2>
-            <Lock className="h-3.5 w-3.5 text-[#85837B]" aria-hidden="true" />
+        {recent.length === 0 ? (
+          <div className="px-4 py-10 text-center font-[family-name:var(--font-mono)] text-xs text-[#85837B]">
+            No submissions yet.
           </div>
-
+        ) : (
           <div className="divide-y divide-[#242830]/70 font-[family-name:var(--font-mono)] text-xs">
-            {categoryStats.map((cat) => (
-              <div key={cat.name} className="flex items-center justify-between px-4 py-2.5">
-                <span className="text-[#EAE6DC]">{cat.name}</span>
-                <span className="tabular-nums text-[#85837B]">
-                  {cat.count} {cat.count === 1 ? 'problem' : 'problems'}
+            {recent.map((sub) => (
+              <div
+                key={sub.id}
+                className="flex flex-wrap items-center justify-between gap-2 px-4 py-2.5"
+              >
+                <div className="flex items-center gap-2.5">
+                  <span className="tabular-nums text-[#85837B]">{sub.timestamp}</span>
+                  <span className="text-[#EAE6DC]">{sub.teamName}</span>
+                  <span className="text-[#85837B]">·</span>
+                  <span className="text-[#A09D94]">{sub.challengeTitle}</span>
+                </div>
+                <span
+                  className={`rounded-sm border px-1.5 py-0.5 text-[10px] uppercase ${
+                    sub.status === 'correct' || sub.status === 'override'
+                      ? 'border-[#D4AF37]/40 bg-[#D4AF37]/10 text-[#D4AF37]'
+                      : sub.status === 'incorrect'
+                        ? 'border-[#C44536]/40 bg-[#C44536]/10 text-[#E07A6D]'
+                        : 'border-[#242830] bg-[#16191F] text-[#85837B]'
+                  }`}
+                >
+                  {sub.status}
                 </span>
               </div>
             ))}
           </div>
-        </div>
+        )}
       </div>
     </div>
   );

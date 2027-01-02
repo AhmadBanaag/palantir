@@ -162,21 +162,14 @@ export function ChallengeModal({
         {/* Modal Header */}
         <div className="flex items-start justify-between gap-4 border-b border-[#242830] bg-[#16191F] px-6 py-5">
           <div>
-            <div className="mb-1.5 flex flex-wrap items-center gap-2 font-[family-name:var(--font-mono)] text-[11px] tracking-wider uppercase">
-              <span className="text-[#D4AF37]">
-                {challenge.region}
-              </span>
-              <span className="text-[#242830]">/</span>
-              <span className="text-[#85837B]">{challenge.category}</span>
-              <span className="text-[#242830]">·</span>
-              <span className="text-[#85837B]">{challenge.difficulty}</span>
-              {challenge.firstLightAvailable && !isSolved && (
+            {challenge.firstLightAvailable && !isSolved && (
+              <div className="mb-1.5 font-[family-name:var(--font-mono)] text-[11px] tracking-wider uppercase">
                 <span className="inline-flex items-center gap-1 rounded-sm border border-[#D4AF37]/35 bg-[#D4AF37]/10 px-1.5 py-0.5 text-[10px] text-[#D4AF37]">
                   <Flame className="h-2.5 w-2.5" aria-hidden="true" />
                   First Seeker Open
                 </span>
-              )}
-            </div>
+              </div>
+            )}
             <h2
               id="intercept-modal-title"
               className="font-[family-name:var(--font-heading)] text-xl font-semibold tracking-[0.04em] text-[#EAE6DC] sm:text-2xl"

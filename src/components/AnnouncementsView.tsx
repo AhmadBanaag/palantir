@@ -163,9 +163,6 @@ export function AnnouncementsView({
                   </div>
 
                   <div className="flex shrink-0 items-center gap-2">
-                    <span className="text-[11px] uppercase tracking-wider text-[#85837B]">
-                      {event.region}
-                    </span>
                     {event.isFirstLight && (
                       <span className="inline-flex items-center gap-1 rounded-sm border border-[#D4AF37]/40 bg-[#D4AF37]/12 px-1.5 py-0.5 text-[10px] tracking-wider uppercase text-[#D4AF37]">
                         <Flame className="h-2.5 w-2.5" aria-hidden="true" />
