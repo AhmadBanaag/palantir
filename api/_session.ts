@@ -9,27 +9,42 @@ export function safeEqual(a: string, b: string): boolean {
   return timingSafeEqual(hashA, hashB);
 }
 
-export function createSessionToken(secret: string): string {
+export function createSessionToken(username: string, secret: string): string {
   const expiresAt = Date.now() + SESSION_TTL_SECONDS * 1000;
-  const payload = `admin.${expiresAt}`;
+  const encodedUser = Buffer.from(username, 'utf8').toString('base64url');
+  const payload = `${encodedUser}.${expiresAt}`;
   const sig = createHmac('sha256', secret).update(payload).digest('base64url');
   return `${payload}.${sig}`;
 }
 
-export function verifySessionToken(token: string | undefined, secret: string): boolean {
-  if (!token) return false;
+export function verifySessionToken(
+  token: string | undefined,
+  secret: string
+): { authenticated: boolean; username?: string } {
+  if (!token) return { authenticated: false };
   const parts = token.split('.');
-  if (parts.length !== 3) return false;
+  if (parts.length !== 3) return { authenticated: false };
 
-  const [role, expStr, providedSig] = parts;
-  if (role !== 'admin') return false;
+  const [encodedUser, expStr, providedSig] = parts;
+  if (!encodedUser) return { authenticated: false };
 
   const expiresAt = Number(expStr);
-  if (!Number.isFinite(expiresAt) || Date.now() > expiresAt) return false;
+  if (!Number.isFinite(expiresAt) || Date.now() > expiresAt) {
+    return { authenticated: false };
+  }
 
-  const payload = `${role}.${expStr}`;
+  const payload = `${encodedUser}.${expStr}`;
   const expectedSig = createHmac('sha256', secret).update(payload).digest('base64url');
-  return safeEqual(providedSig, expectedSig);
+  if (!safeEqual(providedSig, expectedSig)) {
+    return { authenticated: false };
+  }
+
+  try {
+    const username = Buffer.from(encodedUser, 'base64url').toString('utf8');
+    return { authenticated: true, username };
+  } catch {
+    return { authenticated: true };
+  }
 }
 
 export function parseCookie(cookieHeader: string | undefined, name: string): string | undefined {

@@ -1,6 +1,6 @@
 import { useEffect, useRef, useState } from 'react';
 import { Eye, EyeOff, X } from 'lucide-react';
-import { loginAdmin } from '../utils/adminAuth';
+import { loginAdmin, requestBrowserLocation } from '../utils/adminAuth';
 
 interface AdminLoginModalProps {
   onSuccess: () => void;
@@ -16,7 +16,7 @@ export function AdminLoginModal({
   const [username, setUsername] = useState('');
   const [password, setPassword] = useState('');
   const [showPassword, setShowPassword] = useState(false);
-  const [submitting, setSubmitting] = useState(false);
+  const [phase, setPhase] = useState<'idle' | 'locating' | 'signing_in'>('idle');
   const [error, setError] = useState<string | null>(null);
   const usernameRef = useRef<HTMLInputElement>(null);
 
@@ -32,12 +32,20 @@ export function AdminLoginModal({
 
   const handleSubmit = async (e: React.FormEvent) => {
     e.preventDefault();
-    if (submitting) return;
-    setSubmitting(true);
+    if (phase !== 'idle') return;
     setError(null);
+    setPhase('locating');
 
-    const result = await loginAdmin(username, password);
-    setSubmitting(false);
+    const loc = await requestBrowserLocation();
+    if (!loc.ok) {
+      setPhase('idle');
+      setError(loc.error);
+      return;
+    }
+
+    setPhase('signing_in');
+    const result = await loginAdmin(username, password, loc.geo);
+    setPhase('idle');
 
     if (!result.ok) {
       setError(result.error ?? 'Invalid credentials.');
@@ -46,6 +54,8 @@ export function AdminLoginModal({
 
     onSuccess();
   };
+
+  const busy = phase !== 'idle';
 
   const card = (
     <div
@@ -139,11 +149,19 @@ export function AdminLoginModal({
 
         <button
           type="submit"
-          disabled={submitting}
+          disabled={busy}
           className="w-full cursor-pointer rounded-md border border-[#D4AF37]/60 bg-[#D4AF37]/15 py-2 font-[family-name:var(--font-mono)] text-xs font-semibold tracking-[0.12em] uppercase text-[#D4AF37] hover:bg-[#D4AF37]/25 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#D4AF37] disabled:cursor-not-allowed disabled:opacity-60"
         >
-          {submitting ? 'Signing in...' : 'Sign In'}
+          {phase === 'locating'
+            ? 'Verifying location...'
+            : phase === 'signing_in'
+              ? 'Signing in...'
+              : 'Sign In'}
         </button>
+
+        <p className="text-center font-[family-name:var(--font-mono)] text-[10px] tracking-wider uppercase text-[#85837B]">
+          Location permission required
+        </p>
       </form>
     </div>
   );

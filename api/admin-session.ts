@@ -1,4 +1,5 @@
 import type { IncomingMessage, ServerResponse } from 'node:http';
+import { logAdminEvent } from './_audit.js';
 import {
   buildClearCookie,
   COOKIE_NAME,
@@ -11,13 +12,22 @@ interface VercelResponse extends ServerResponse {
   json: (data: unknown) => void;
 }
 
-export default function handler(req: IncomingMessage, res: VercelResponse) {
+export default async function handler(req: IncomingMessage, res: VercelResponse) {
   res.setHeader('Cache-Control', 'no-store');
 
   const isSecure =
     req.headers['x-forwarded-proto'] === 'https' || process.env.NODE_ENV === 'production';
+  const secret = process.env.ADMIN_SESSION_SECRET;
+  const token = parseCookie(req.headers.cookie, COOKIE_NAME);
+  const session = secret ? verifySessionToken(token, secret) : { authenticated: false };
 
   if (req.method === 'DELETE') {
+    if (session.authenticated) {
+      await logAdminEvent(req, {
+        event: 'admin_logout',
+        username: session.username ?? 'admin',
+      });
+    }
     res.setHeader('Set-Cookie', buildClearCookie(isSecure));
     res.status(200).json({ authenticated: false });
     return;
@@ -29,13 +39,5 @@ export default function handler(req: IncomingMessage, res: VercelResponse) {
     return;
   }
 
-  const secret = process.env.ADMIN_SESSION_SECRET;
-  if (!secret) {
-    res.status(200).json({ authenticated: false });
-    return;
-  }
-
-  const token = parseCookie(req.headers.cookie, COOKIE_NAME);
-  const authenticated = verifySessionToken(token, secret);
-  res.status(200).json({ authenticated });
+  res.status(200).json(session);
 }
