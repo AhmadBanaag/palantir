@@ -170,10 +170,22 @@ export function useCtfState() {
         kind: 'secret',
         message: 'unlocked a hidden bonus challenge',
       };
+      const bonusRecord: SubmissionRecord = {
+        id: `bonus-${Date.now()}`,
+        timestamp: now,
+        teamId: 'your-team',
+        teamName: 'Your Team',
+        challengeId: 'bonus',
+        challengeTitle: 'Bonus Challenge',
+        input: 'Secret phrase',
+        status: 'bonus',
+        pointsDelta: 0,
+      };
       return {
         ...prev,
         secretWestGateUnlocked: true,
         customBeacons: [event, ...prev.customBeacons],
+        submissions: [bonusRecord, ...prev.submissions],
       };
     });
     return newlyUnlocked;
@@ -257,6 +269,7 @@ export function useCtfState() {
         input: cleaned,
         status: 'correct',
         pointsDelta: awarded,
+        isFirstSeeker: isFirstLight,
       };
 
       setState((prev) => ({
@@ -402,11 +415,26 @@ export function useCtfState() {
 
   const adjustTeamScore = useCallback((id: string, delta: number, note: string) => {
     setState((prev) => {
+      const targetTeam = prev.teams.find((t) => t.id === id);
+      const teamName = id === 'your-team' ? 'Your Team' : targetTeam?.name ?? id;
+      const adjRecord: SubmissionRecord = {
+        id: `adj-${Date.now()}-${Math.random().toString(36).slice(2, 5)}`,
+        timestamp: formatClockNow(),
+        teamId: id,
+        teamName,
+        challengeId: 'adjustment',
+        challengeTitle: 'Score Adjustment',
+        input: note || 'Manual adjustment',
+        status: 'adjustment',
+        pointsDelta: delta,
+      };
+
       if (id === 'your-team') {
         const key = `admin-adj-${Date.now()}`;
         return {
           ...prev,
           earnedByChallenge: { ...prev.earnedByChallenge, [key]: delta },
+          submissions: [adjRecord, ...prev.submissions],
         };
       }
       return {
@@ -421,6 +449,7 @@ export function useCtfState() {
               }
             : t
         ),
+        submissions: [adjRecord, ...prev.submissions],
       };
     });
   }, []);

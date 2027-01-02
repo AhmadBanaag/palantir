@@ -12,6 +12,8 @@ const STATUS_STYLE: Record<SubmissionStatus, string> = {
   override: 'border-emerald-500/40 bg-emerald-500/10 text-emerald-400',
   incorrect: 'border-[#C44536]/40 bg-[#C44536]/10 text-[#E07A6D]',
   hint: 'border-[#242830] bg-[#16191F] text-[#85837B]',
+  adjustment: 'border-[#D4AF37]/30 bg-[#16191F] text-[#EAE6DC]',
+  bonus: 'border-[#D4AF37]/40 bg-[#D4AF37]/10 text-[#D4AF37]',
 };
 
 export function AdminSubmissionsPage({
@@ -107,7 +109,7 @@ export function AdminSubmissionsPage({
                     </span>
                   </td>
                   <td className="px-4 py-3">
-                    {s.status !== 'hint' && (
+                    {s.status !== 'hint' && s.status !== 'adjustment' && s.status !== 'bonus' && (
                       <div className="flex items-center justify-end gap-1.5">
                         {s.status === 'incorrect' ? (
                           <button

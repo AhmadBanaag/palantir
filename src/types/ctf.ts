@@ -22,7 +22,13 @@ export type ProblemStatus = 'draft' | 'published' | 'archived';
 
 export type TeamStatus = 'active' | 'hidden' | 'disqualified';
 
-export type SubmissionStatus = 'correct' | 'incorrect' | 'hint' | 'override';
+export type SubmissionStatus =
+  | 'correct'
+  | 'incorrect'
+  | 'hint'
+  | 'override'
+  | 'adjustment'
+  | 'bonus';
 
 export type AnnouncementTag = 'Update' | 'Clue' | 'Errata' | 'Schedule';
 
@@ -94,6 +100,7 @@ export interface SubmissionRecord {
   input: string;
   status: SubmissionStatus;
   pointsDelta: number;
+  isFirstSeeker?: boolean;
 }
 
 export interface OfficialAnnouncement {
